@@ -651,6 +651,114 @@ html[data-theme=dark] .reel{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 30px 60
 .wlist .tech{display:block;margin-top:6px;font:400 12px/1.4 var(--mono);color:var(--ink-3)}
 .wlist a{display:inline-block;padding:2px 0;font-size:14px;font-weight:600;text-underline-offset:3px;white-space:nowrap}
 @media (max-width:600px){.wlist li{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* proof, first entry: the pageant scoring network (round 5 mock-up). Photo slideshow + facts + the build window. */
+button.btn{font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;border:1px solid var(--line);border-radius:22px;background:var(--mist);padding:12px}
+@media (max-width:860px){.feature{grid-template-columns:minmax(0,1fr)}}
+/* photo slideshow in the feature: swipe or arrows, no autoplay */
+.gallery{position:relative;min-width:0;border-radius:var(--r);overflow:hidden;background:var(--char)}
+.g-track{display:flex;height:100%;min-height:320px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.g-track::-webkit-scrollbar{display:none}
+.g-track:focus-visible{outline-offset:-3px}
+.g-slide{flex:0 0 100%;position:relative;margin:0;scroll-snap-align:start}
+.g-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.g-slide figcaption{position:absolute;left:12px;right:164px;bottom:14px;color:#fff;font-size:13px;line-height:1.4;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.g-slide::after{content:"";position:absolute;inset:auto 0 0;height:96px;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.g-slide figcaption{z-index:1}
+.g-ctrl{position:absolute;right:10px;bottom:10px;z-index:2;display:flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:rgba(21,24,29,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.g-btn{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#fff}
+.g-btn:hover{background:rgba(255,255,255,.14)}
+.g-btn:disabled{opacity:.35;cursor:default;background:transparent}
+.g-btn svg{width:16px;height:16px}
+.g-play[data-state=playing] .i-play,.g-play[data-state=paused] .i-pause{display:none}
+.g-count{font:500 12px/1 var(--mono);min-width:38px;text-align:center}
+.g-count b{font-weight:500}
+.feat-role{margin-top:-6px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.feat-body{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.feat-body .t-meta{display:flex;gap:6px 14px;flex-wrap:wrap;font:400 12.5px/1.4 var(--mono);color:var(--ink-3)}
+.feat-body h3{font-size:26px;letter-spacing:-.02em}
+.facts{list-style:none;padding:0;display:grid;gap:10px;font-size:15px;color:var(--ink-2)}
+.facts li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding-top:10px;border-top:1px solid var(--line)}
+.facts b{color:var(--ink)}
+.feat-body .btn{align-self:flex-start;margin-top:auto}
+.feature{margin-bottom:8px}
+@media (max-width:600px){.feat-body .btn{align-self:stretch;justify-content:center;text-align:center;padding:10px 20px;border-radius:16px}.facts li{grid-template-columns:minmax(0,1fr);gap:2px}.feat-body{padding:20px}.g-track{min-height:0;aspect-ratio:4/5}}
+/* ===== build window: "Walk through the build" opens this over the page (native <dialog>, Esc closes, focus comes back) ===== */
+html:has(dialog.cs[open]){overflow:hidden}
+dialog.cs{--t-bg:#101317;--t-bar:#1B1F25;--t-ink:#E6E8EB;--t-2:#A9AEB6;--t-ok:#5BD69B;--t-warn:#FF8A5C;
+  width:min(960px,calc(100vw - 32px));height:min(860px,calc(100dvh - 32px));max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:16px;
+  background:var(--page,#fff);color:var(--ink);box-shadow:0 0 0 1px var(--line-2),0 40px 90px -30px rgba(10,12,16,.55);overflow:hidden}
+dialog.cs[open]{display:flex;flex-direction:column;animation:cs-in .28s cubic-bezier(.2,.8,.2,1)}
+dialog.cs::backdrop{background:rgba(21,24,29,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@keyframes cs-in{from{opacity:0;transform:translateY(12px) scale(.985)}}
+.cs-bar{flex:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 10px 8px 20px;border-bottom:1px solid var(--line);background:var(--white)}
+.cs-bar p{flex:1;min-width:0;font:500 12.5px/1.4 var(--mono);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-x{flex:none;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--ink-2);cursor:pointer}
+.cs-x:hover{background:var(--line)}
+.cs-x svg{width:16px;height:16px}
+.cs-body{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:36px 44px 48px}
+.cs-body h3{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.08;max-width:16ch}
+.cs-body h4{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.cs-body h5{font-size:16px;font-weight:700;line-height:1.3}
+.cs-lede{margin-top:14px;font-size:18px;color:var(--ink-2);max-width:56ch}
+.cs-sec{padding-top:36px;margin-top:36px;border-top:1px solid var(--line)}
+.cs-sec>p{margin-top:8px;color:var(--ink-2);max-width:60ch}
+.cs-k{display:block;margin-bottom:8px;font:500 12px/1.4 var(--mono);color:var(--ink-3)}
+.cs-flow{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:8px;margin-top:20px}
+.cs-who{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.cs-who small{display:block;margin-bottom:4px;font:500 11.5px/1.4 var(--mono);color:var(--ink-3)}
+.cs-who p{margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.cs-who.us{box-shadow:inset 0 0 0 2px var(--ink);border-color:transparent}
+.cs-ar{display:grid;place-items:center;color:var(--ink-3)}
+.cs-net{margin-top:20px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.cs-seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--line)}
+.cs-seg button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;font:600 14px Manrope,sans-serif;color:var(--ink-2);cursor:pointer}
+.cs-seg button[aria-pressed=true]{background:var(--white);color:var(--ink);box-shadow:0 1px 2px rgba(21,24,29,.15)}
+.cs-scroll{margin-top:8px;overflow-x:auto;scrollbar-width:thin}
+.cs-net svg{display:block;width:100%;height:auto;min-width:560px}
+.cs-net .lbl{font:600 13px Manrope,sans-serif;fill:var(--ink)}
+.cs-net .sub{font:400 11px var(--mono);fill:var(--ink-3)}
+.cs-net .box{fill:var(--page,#fff);stroke:var(--line-2)}
+.cs-net .hub{fill:var(--ink)}
+.cs-net .hub-t{font:700 13px Manrope,sans-serif;fill:var(--white)}
+.cs-net .hub-s{font:400 11px var(--mono);fill:var(--white);opacity:.75}
+.cs-net .wire{stroke:var(--ink-3);stroke-width:1.5;fill:none}
+.cs-net.road .wire{stroke-dasharray:5 5}
+.cs-net #cs-host,.cs-net .w-host{transition:opacity .3s}
+.cs-net.road #cs-host{opacity:.3}.cs-net.road .w-host{opacity:0}
+.cs-net-note{margin-top:8px;font-size:14px;color:var(--ink-2)}
+.cs-term{margin-top:20px;border-radius:12px;overflow:hidden;background:var(--t-bg);color:var(--t-ink);box-shadow:0 0 0 1px rgba(21,24,29,.2),0 24px 48px -30px rgba(21,24,29,.6)}
+.cs-tabs{display:flex;gap:2px;padding:8px 8px 0;background:var(--t-bar);overflow-x:auto;scrollbar-width:none}
+.cs-tabs::-webkit-scrollbar{display:none}
+.cs-tab{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--t-2);font:500 12.5px var(--mono);white-space:nowrap;cursor:pointer}
+.cs-tab[aria-selected=true]{background:var(--t-bg);color:var(--t-ink)}
+.cs-tab:hover:not([aria-selected=true]){background:rgba(255,255,255,.05)}
+.cs-out{height:360px;margin:0;overflow:auto;padding:16px 18px;font:400 13px/1.7 var(--mono);white-space:pre-wrap;word-break:break-word;scrollbar-width:thin;scrollbar-color:#3A414C transparent}
+.cs-out .p,.cs-out .dim{color:var(--t-2)} .cs-out .ok{color:var(--t-ok)} .cs-out .warn{color:var(--t-warn)}
+.cs-out .cur{display:inline-block;width:.6em;height:1.15em;vertical-align:-.2em;background:var(--t-ink);animation:cs-blink 1s steps(1) infinite}
+@keyframes cs-blink{50%{opacity:0}}
+.cs-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 18px;border-top:1px solid rgba(255,255,255,.08);font:400 12px/1.5 var(--mono);color:var(--t-2)}
+.cs-run{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px;border:0;border-radius:999px;background:var(--orange);color:var(--char);font:700 13px Manrope,sans-serif;cursor:pointer}
+.cs-run:disabled{opacity:.5;cursor:default}
+.cs-small{margin-top:10px;font-size:13.5px;color:var(--ink-3)}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.cs-card{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.cs-card p{margin-top:4px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.cs-story{list-style:none;padding:0;margin-top:20px;border-top:1px solid var(--line)}
+.cs-story li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cs-story span{color:var(--ink-2)}
+.cs-body{position:relative}
+/* scroll progress: a thin orange line under the window bar, filled by how far the visitor has scrolled */
+.cs-bar{position:relative}
+.cs-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--orange);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:700px){
+  dialog.cs{width:100vw;height:100dvh;border-radius:0}
+  .cs-body{padding:24px 18px 40px}
+  .cs-flow,.cs-grid{grid-template-columns:minmax(0,1fr)}
+  .cs-ar{transform:rotate(90deg);height:20px}
+  .cs-story li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cs-out{height:420px;font-size:12px;padding:14px}
+}
 </style>
 </head>
 <body>
@@ -834,9 +942,39 @@ try { if (sessionStorage.getItem('splash')) { sessionStorage.removeItem('splash'
   </div>
 </div></section>
 
-<!-- ================= PROOF: status list (round 5 mock-up text; MSMA line uses the wording already on the about page) ================= -->
+<!-- ================= PROOF: the pageant build first, then the status list (round 5 mock-up text; MSMA line uses the wording already on the about page) ================= -->
 <section id="work" class="work"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Proof</p><h2>What I've built so far.</h2><p class="lede">Most of it is recent. Each line says what state it is in.</p></div>
+  <div class="sec-head"><p class="eyebrow">Proof</p><h2>What I've built so far.</h2><p class="lede">Most of it is recent. The pageant network comes first because it had to work on the night.</p></div>
+  <article class="feature" aria-labelledby="pg-h">
+    <div class="gallery" aria-roledescription="carousel" aria-label="Photos from the two nights">
+      <div class="g-track" tabindex="0">
+        <figure class="g-slide" aria-label="Photo 1 of 3"><img src="/images/pageant-techdesk-600.webp" srcset="/images/pageant-techdesk-600.webp 600w, /images/pageant-techdesk-930.webp 930w" sizes="(max-width:860px) 100vw, 600px" width="930" height="1240" loading="lazy" decoding="async" alt="Arvin at the technical desk beside the stage, laptop open, before the show"><figcaption>Tech desk, before the show</figcaption></figure>
+        <figure class="g-slide" aria-label="Photo 2 of 3"><img src="/images/pageant-audit-table-600.webp" srcset="/images/pageant-audit-table-600.webp 600w, /images/pageant-audit-table-930.webp 930w" sizes="(max-width:860px) 100vw, 600px" width="930" height="1162" loading="lazy" decoding="async" alt="Arvin and two audit teammates at the audit table, laptops on the offline network"><figcaption>The audit table. Screens blurred on purpose</figcaption></figure>
+        <figure class="g-slide" aria-label="Photo 3 of 3"><img src="/images/pageant-event-sign-600.webp" srcset="/images/pageant-event-sign-600.webp 600w, /images/pageant-event-sign-930.webp 930w" sizes="(max-width:860px) 100vw, 600px" width="930" height="1162" loading="lazy" decoding="async" alt="Arvin in front of the event sign, staff lanyard on"><figcaption>Coronation night</figcaption></figure>
+      </div>
+      <div class="g-ctrl">
+        <button type="button" class="g-btn" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="g-btn g-play" aria-pressed="false" aria-label="Pause slideshow" data-state="playing"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg></button>
+        <span class="g-count" aria-live="polite"><b>1</b> / 3</span>
+        <button type="button" class="g-btn" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="feat-body">
+      <!-- From Arvin's account (13 Nov: hotspot = test network on the drive; at the venue only the host was set up) + his real HOST.bat / ENCODER.bat / RETURN-ROUTER.bat. -->
+      <p class="t-meta"><span>Miss Asia Pacific International 2026</span><span>Preliminaries + coronation night</span></p>
+      <h3 id="pg-h">Pageant scoring network</h3>
+      <p class="feat-role">IT specialist, audit team</p>
+      <p>The judges score on tablets run by the official tabulator. Our team of CPAs checks every score on a separate system and hands the final results to the host. I built that system's network: five laptops, one shared workbook, no internet, and three scripts that connect them.</p>
+      <ul class="facts">
+        <li><b>Setup</b><span>The host laptop keeps the original Excel workbook and shares one folder. Four encoders open the workbook from it.</span></li>
+        <li><b>Version 1 failed</b><span>The host was ready, but no encoder could reach it. I had left their Wi-Fi on Public, and Windows won't share files on a Public network. So I rewrote the scripts: version 2 switches the laptop to Private by itself when it runs, then finds the host, by name first, then by address. It worked on every laptop.</span></li>
+        <li><b>Locked down</b><span>No internet. Sharing turns on only over our own Wi-Fi, through one account that can open one folder. No password is stored in any script.</span></li>
+        <li><b>Set up in traffic</b><span>The drive to J Park Island ran long, so I used it. With my phone's hotspot as a test network, I ran version 2 on each encoder on the way and watched it switch to Private and connect. At the venue only the host was left; the encoders joined the router and found it.</span></li>
+        <li><b>Result</b><span>Both nights ran without lag. I had the encoders save one at a time, after every few candidates, so two saves never hit the workbook at once.</span></li>
+      </ul>
+      <button class="btn btn-ghost" type="button" data-open="build" aria-haspopup="dialog">Walk through the build<span aria-hidden="true">→</span></button>
+    </div>
+  </article>
   <h3 class="wgroup">My own projects<span>Built on my own time</span></h3>
   <ol class="wlist">
     <li><span class="y">2026</span><div><b>Messenger inquiry desk</b><p>Replies to price questions on a Facebook Page, using prices kept in a Google Sheet. Built and tested; a week of real use comes next.</p><span class="tech">n8n · Google Sheets</span></div><a href="#demos">Try it above</a></li>
@@ -988,6 +1126,81 @@ try { if (sessionStorage.getItem('splash')) { sessionStorage.removeItem('splash'
   <div class="cta-btns"><a class="btn btn-main" href="mailto:{{EMAIL}}?subject=I%20want%20this%20for%20my%20shop">I want this for my shop</a><a class="btn btn-dline" href="{{FACEBOOK}}" rel="noopener">Message me on Facebook</a></div>
 </div></div>
 <footer><div class="wrap foot"><span>© 2026 Arvin Dy · Open for sideline projects (outside HR and payroll)</span><nav aria-label="More"><a href="{{SITE_URL}}about/">About</a><a href="{{SITE_URL}}resume/">Resume</a><a href="{{SITE_URL}}uses/">Uses</a><a href="{{SITE_URL}}contact/">Contact</a></nav></div></footer>
+<!-- ================= BUILD WINDOW (pageant). Copy by Claude from Arvin's account + his real HOST.bat / ENCODER.bat / RETURN-ROUTER.bat.
+     Terminal = the scripts' own messages; network, laptop, address, share and file names changed. No passwords exist in the scripts. ================= -->
+<dialog class="cs" id="build" aria-labelledby="cs-h">
+  <div class="cs-bar"><span class="cs-prog" id="cs-prog" aria-hidden="true"></span><p>pageant-scoring-network · how it was built</p><button class="cs-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+  <div class="cs-body">
+    <span class="cs-k">Miss Asia Pacific International 2026 · IT, audit team</span>
+    <h3 id="cs-h">Five laptops, one workbook, no internet.</h3>
+    <p class="cs-lede">How five laptops shared one scoring workbook on both pageant nights. Switch between the drive and the venue, then run each script to see what it printed.</p>
+
+    <div class="cs-sec"><span class="cs-k">01 · Who does what</span><h4>Two separate counts.</h4>
+      <p>The judges' tablets and server belong to the official tabulator. Our audit team works on its own network, so the two systems never touch. That separation is the point of an audit.</p>
+      <div class="cs-flow">
+        <div class="cs-who"><small>Judges + tabulator</small><h5>Score each round</h5><p>On tablets, run by a separate company on its own server.</p></div>
+        <div class="cs-ar" aria-hidden="true">→</div>
+        <div class="cs-who us"><small>Audit team (us)</small><h5>Check every score</h5><p>Four encoders and a host laptop in one shared workbook. I handle the IT.</p></div>
+        <div class="cs-ar" aria-hidden="true">→</div>
+        <div class="cs-who"><small>Host</small><h5>Gets the final results</h5><p>The audited results go to the host to announce.</p></div>
+      </div>
+    </div>
+
+    <div class="cs-sec"><span class="cs-k">02 · The network</span><h4>Tested on the road, run at the venue.</h4>
+      <p>Neither network had internet. Nothing outside our table could reach the workbook, and the venue's Wi-Fi had no say in whether we could score.</p>
+      <div class="cs-net">
+        <div class="cs-seg" role="group" aria-label="Which network"><button type="button" aria-pressed="false" data-plan="road">On the road · hotspot</button><button type="button" aria-pressed="true" data-plan="venue">At the venue · router</button></div>
+        <div class="cs-scroll" tabindex="0" aria-label="Network diagram"><svg viewBox="0 0 720 330" role="img" aria-labelledby="cs-net-t">
+          <title id="cs-net-t">On the road: four encoder laptops on a phone hotspot with no internet, for setup and testing. At the venue: the host laptop and four encoders on an offline TP-Link router, sharing the workbook over SMB, port 445.</title>
+          <g id="cs-wires"><path class="wire w-host" d="M190 170 H300"/><path class="wire" d="M420 170 C470 170 470 50 520 50"/><path class="wire" d="M420 170 C470 170 470 130 520 130"/><path class="wire" d="M420 170 C470 170 470 210 520 210"/><path class="wire" d="M420 170 C470 170 470 290 520 290"/></g>
+          <g transform="translate(360 40)"><path d="M-34 14 a14 14 0 0 1 6 -26 a20 20 0 0 1 38 -4 a14 14 0 0 1 22 18 a10 10 0 0 1 -4 12 z" fill="none" stroke="var(--line-2)" stroke-width="1.5"/><path d="M-30 -22 L30 18" stroke="var(--orange)" stroke-width="2"/><text class="sub" x="0" y="40" text-anchor="middle">no internet</text></g>
+          <path d="M360 92 V130" stroke="var(--line-2)" stroke-dasharray="3 4" stroke-width="1.5"/>
+          <rect class="hub" x="300" y="138" width="120" height="64" rx="12"/><text class="hub-t" x="360" y="164" text-anchor="middle" id="cs-hub-t">TP-Link router</text><text class="hub-s" x="360" y="183" text-anchor="middle" id="cs-hub-s">2.4 + 5 GHz</text>
+          <g id="cs-host"><rect class="box" x="30" y="132" width="160" height="76" rx="12"/><text class="lbl" x="48" y="160">Host laptop</text><text class="sub" x="48" y="179" id="cs-host-s">original workbook</text><text class="sub" x="48" y="195">1 shared folder</text></g>
+          <rect class="box" x="520" y="28" width="170" height="44" rx="10"/><text class="lbl" x="536" y="55">Encoder 1</text>
+          <rect class="box" x="520" y="108" width="170" height="44" rx="10"/><text class="lbl" x="536" y="135">Encoder 2</text>
+          <rect class="box" x="520" y="188" width="170" height="44" rx="10"/><text class="lbl" x="536" y="215">Encoder 3</text>
+          <rect class="box" x="520" y="268" width="170" height="44" rx="10"/><text class="lbl" x="536" y="295">Encoder 4</text>
+          <text class="sub w-host" x="245" y="160" text-anchor="middle">SMB · 445</text><text class="sub w-host" x="110" y="232" text-anchor="middle">saves name + IP</text><text class="sub" x="605" y="326" text-anchor="middle" id="cs-enc-s">find the host: name, then IP</text>
+        </svg></div>
+        <p class="cs-net-note" id="cs-net-note">At the venue: our own TP-Link router, with no internet. I set up the host here. The encoders joined and found it by themselves, and the scripts refuse to share on any other network.</p>
+      </div>
+    </div>
+
+    <div class="cs-sec"><span class="cs-k">03 · The scripts</span><h4>Three batch files, run in order.</h4>
+      <p>Press Run to replay what each one printed. The messages are the scripts' own; I changed the network, laptop and file names and the addresses.</p>
+      <div class="cs-term">
+        <div class="cs-tabs" role="tablist" aria-label="Scripts">
+          <button class="cs-tab" role="tab" aria-selected="true" data-s="host"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor"/><path d="m4 6 2 2-2 2M8 10h4" fill="none" stroke="currentColor" stroke-linecap="round"/></svg>1 · HOST.bat</button>
+          <button class="cs-tab" role="tab" aria-selected="false" data-s="enc"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor"/><path d="m4 6 2 2-2 2M8 10h4" fill="none" stroke="currentColor" stroke-linecap="round"/></svg>2 · ENCODER.bat</button>
+          <button class="cs-tab" role="tab" aria-selected="false" data-s="ret"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor"/><path d="m4 6 2 2-2 2M8 10h4" fill="none" stroke="currentColor" stroke-linecap="round"/></svg>3 · RETURN-ROUTER.bat</button>
+        </div>
+        <pre class="cs-out" id="cs-out" tabindex="0" aria-label="Script output"></pre>
+        <div class="cs-foot"><span id="cs-note"></span><button class="cs-run" id="cs-run" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg><span>Run</span></button></div>
+      </div>
+      <p class="cs-small">Windows batch files with a little PowerShell, because every laptop at the table ran Windows. Passwords never appear in the scripts; Windows asks for them.</p>
+    </div>
+
+    <div class="cs-sec"><span class="cs-k">04 · Locked down</span><h4>Only our laptops, and only one folder.</h4>
+      <div class="cs-grid">
+        <div class="cs-card"><h5>No internet at all</h5><p>Neither the router nor the test hotspot had a connection out. Nothing outside the room could reach the scores.</p></div>
+        <div class="cs-card"><h5>Only on the event Wi-Fi</h5><p>Each script checks the network name first and stops on any other. Windows shares files only on Private networks, so the script sets that itself, and only on the network it expects.</p></div>
+        <div class="cs-card"><h5>One account, one folder</h5><p>Encoders sign in with a separate Windows account that can change files in the shared folder and nothing else. Its password is typed by hand each time.</p></div>
+        <div class="cs-card"><h5>The workbook stays original</h5><p>The scripts copy the file into the shared folder once and open it. They never rename or edit it.</p></div>
+      </div>
+    </div>
+
+    <div class="cs-sec"><span class="cs-k">05 · How it went</span><h4>Most of the setup happened in traffic.</h4>
+      <ol class="cs-story">
+        <li><b>Version 1</b><span>I set up the host, and the encoders couldn't connect. Their Wi-Fi was still on Public, where Windows blocks file sharing. My mistake: I hadn't switched them first.</span></li>
+        <li><b>Version 2</b><span>I rewrote the scripts so nobody has to remember. Run the .bat, and it switches the Wi-Fi to Private, reads the host's name and address from HOST.txt, and connects. It worked on every laptop.</span></li>
+        <li><b>On the road</b><span>Traffic to J Park Island, Lapu-Lapu, was heavy, and we had to be ready before 7 pm. On my phone's hotspot, with no internet, I ran version 2 on each encoder on the way and checked it connected.</span></li>
+        <li><b>At the venue</b><span>Only the host was left. I set it up on the router; the encoders switched over with RETURN-ROUTER.bat and connected to it.</span></li>
+        <li><b>Result</b><span>Both nights ran without lag. I had the encoders save one at a time, after every few candidates, so two saves never hit the workbook at once.</span></li>
+      </ol>
+    </div>
+  </div>
+</dialog>
 
 <script>
 /* ---------- fake shop data ---------- */
@@ -1323,6 +1536,93 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting && !run) { start('pr
   if (!t || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   t.classList.add('arm');
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { t.classList.add('go'); o.disconnect(); } }, { rootMargin: '0px 0px -18% 0px' }).observe(t);
+})();
+</script>
+<script>
+/* photo slideshow: arrows scroll one photo (wraps around); the count follows swipes too.
+   Auto-advances every 5 s. It waits while the mouse is over it, a control has keyboard focus, it is off screen,
+   the tab is hidden, the page's pause button is on, or for 8 s after any click or swipe. Pause button stops it. Off for reduced motion. */
+(()=>{for(const g of document.querySelectorAll('.gallery')){
+  const t=g.querySelector('.g-track'),n=t.children.length,b=g.querySelectorAll('.g-btn[data-dir]'),c=g.querySelector('.g-count b'),
+        live=g.querySelector('.g-count'),pb=g.querySelector('.g-play');
+  const smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const at=()=>Math.round(t.scrollLeft/t.clientWidth);
+  const go=i=>t.scrollTo({left:((i+n)%n)*t.clientWidth,behavior:smooth?'smooth':'auto'});
+  let playing=smooth,hover=false,seen=false,last=0;
+  const setPlay=v=>{playing=v;pb.setAttribute('aria-pressed',String(!v));pb.setAttribute('aria-label',v?'Pause slideshow':'Play slideshow');
+    pb.dataset.state=v?'playing':'paused';live.setAttribute('aria-live',v?'off':'polite')};
+  const touched=()=>{last=Date.now()};
+  b.forEach(x=>x.addEventListener('click',()=>{touched();go(at()+(+x.dataset.dir))}));
+  pb.addEventListener('click',()=>{touched();setPlay(!playing)});
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();b[e.key==='ArrowRight'?1:0].click()}});
+  t.addEventListener('pointerdown',touched,{passive:true});t.addEventListener('wheel',touched,{passive:true});
+  g.addEventListener('mouseenter',()=>{hover=true});g.addEventListener('mouseleave',()=>{hover=false});
+  new IntersectionObserver(([e])=>{seen=e.isIntersecting},{threshold:.5}).observe(g);
+  setInterval(()=>{if(playing&&!document.documentElement.classList.contains('still')&&!hover&&!g.querySelector(':focus-visible')&&seen&&!document.hidden&&Date.now()-last>8000)go(at()+1)},5000);
+  let q;t.addEventListener('scroll',()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{c.textContent=at()+1})},{passive:true});
+  setPlay(playing);c.textContent=at()+1}})();
+</script>
+<script>
+/* build window: open/close, road/venue diagram, terminal replay of the scripts' own messages (names changed) */
+(()=>{
+  const d=document.getElementById('build'); if(!d||!d.showModal) return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let opener=null;
+  document.querySelectorAll('[data-open="build"]').forEach(b=>b.addEventListener('click',()=>{opener=b;d.showModal();d.querySelector('.cs-body').scrollTop=0;tab('host',!still)}));
+  d.querySelector('[data-close]').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});            // click outside the window closes it
+  d.addEventListener('close',()=>{job++;opener&&opener.focus()});
+  const pg=d.querySelector('#cs-prog'),bd=d.querySelector('.cs-body');                      // scroll progress line
+  bd.addEventListener('scroll',()=>{const m=bd.scrollHeight-bd.clientHeight;pg.style.transform=`scaleX(${m>0?Math.min(1,bd.scrollTop/m):0})`},{passive:true});
+  // diagram
+  const pb=d.querySelectorAll('[data-plan]'),w=d.querySelector('#cs-wires'),ht=d.querySelector('#cs-hub-t'),hs=d.querySelector('#cs-hub-s'),nn=d.querySelector('#cs-net-note');
+  const PL={venue:['TP-Link router','2.4 + 5 GHz','At the venue: our own TP-Link router, with no internet. I set up the host here. The encoders joined and found it by themselves, and the scripts refuse to share on any other network.','find the host: name, then IP'],
+            road:['Phone hotspot','test network','On the road: my phone\'s hotspot, with no internet, standing in for the router. I ran version 2 on each encoder; it switched the Wi-Fi to Private and connected. The host waited for the venue.','version 2 tested']};
+  pb.forEach(b=>b.addEventListener('click',()=>{pb.forEach(x=>x.setAttribute('aria-pressed',x===b));const p=PL[b.dataset.plan];ht.textContent=p[0];hs.textContent=p[1];nn.textContent=p[2];d.querySelector('#cs-enc-s').textContent=p[3];d.querySelector('.cs-net').classList.toggle('road',b.dataset.plan==='road')}));
+  // terminal
+  const P='C:\\event>';
+  const S={
+    host:{note:'Runs on the host first. Shares the workbook and saves its address.',cmd:'HOST.bat',out:[
+      ['','============================================================'],['','  SCORING FILE HOST'],['','============================================================'],
+      ['p','S = One-time share login setup, C = Check host readiness, E = Exit: C'],['',''],
+      ['','Checking the event Wi-Fi ...'],['ok','[OK] Connected to event SSID: EVENT-WIFI_5G'],['dim','  Windows profile: EVENT-WIFI_5G = Private'],['',''],
+      ['',"Writing this laptop's current host name and Wi-Fi IPv4 to:"],['dim','  C:\\event\\HOST.txt'],['dim','  Host: HOST-01  |  Wi-Fi IPv4: 192.168.0.101'],
+      ['','Copy HOST.txt beside ENCODER.bat on each encoder/test laptop.'],['',''],
+      ['','[1/3] Checking the share and workbook ...'],['ok','[OK] Share and unchanged workbook are ready.'],
+      ['','[2/3] Host details are shown above and stored in HOST.txt.'],['dim','  Share path:    \\\\HOST-01\\SCORES'],['dim','  Encoder login: HOST-01\\scores_encoder'],
+      ['','[3/3] Host is ready. The shared workbook is at:'],['dim','  \\\\HOST-01\\SCORES\\Scoring-Workbook.xlsx'],['p','Press any key to continue . . .']]},
+    enc:{note:'Runs on each encoder. Finds the host by name, falls back to its address.',cmd:'ENCODER.bat',out:[
+      ['','============================================================'],['','  ENCODER / TEST LAPTOP CONNECT'],['','============================================================'],
+      ['ok','[OK] Connected to event SSID: EVENT-WIFI_5G'],['','The host laptop must also be connected to the same event Wi-Fi.'],['',''],
+      ['ok','[OK] Host: HOST-01  |  Fallback IPv4: 192.168.0.101'],['','Checking the host share on port 445 ...'],
+      ['warn','Host name did not respond. Trying the saved fallback IPv4 ...'],['ok','[OK] Using host address: 192.168.0.101'],['',''],
+      ['','Save and close Excel on this laptop before reconnecting to the shared folder.'],['','Windows will prompt for the password of scores_encoder.'],
+      ['p',"Enter the password for 'HOST-01\\scores_encoder' to connect to '192.168.0.101': ********"],['','The command completed successfully.'],['',''],
+      ['ok','[OK] Opening the shared workbook.'],['','Save regularly. Save and close Excel before switching Wi-Fi.'],['p','Press any key to continue . . .']]},
+    ret:{note:'Moves a laptop from the test hotspot to the event Wi-Fi, then reconnects to the host.',cmd:'RETURN-ROUTER.bat',out:[
+      ['','============================================================'],['','  RETURN TO EVENT WI-FI'],['','============================================================'],
+      ['p','Choose this laptop: H = Workbook host, E = Encoder/test laptop: E'],['','Save and close Excel on this laptop before switching Wi-Fi.'],['',''],
+      ['','Choose the same network name on both laptops.'],['dim','  1 = EVENT-WIFI (recommended for better range)'],['dim','  2 = EVENT-WIFI_5G (use if both laptops are near the router)'],
+      ['p','Type 1 or 2: 2'],['',''],['','Connecting to saved Wi-Fi profile EVENT-WIFI_5G ...'],['','Connection request was completed successfully.'],
+      ['ok','[OK] Connected to EVENT-WIFI_5G.'],['','Current Wi-Fi IPv4 address:'],['dim','  192.168.0.112'],['',''],['dim','(starts ENCODER.bat)']]}
+  };
+  const out=d.querySelector('#cs-out'),run=d.querySelector('#cs-run'),rl=run.querySelector('span'),note=d.querySelector('#cs-note'),tabs=d.querySelectorAll('.cs-tab');
+  let cur='host',job=0;
+  const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const line=(c,t)=>(c?`<span class="${c}">${esc(t)}</span>`:esc(t))+'\n';
+  const head=s=>`<span class="p">${esc(P)}</span>${esc(s.cmd)}`;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  async function play(){
+    const me=++job,s=S[cur];run.disabled=true;let h=head(s)+'\n';
+    if(still){h+=s.out.map(([c,t])=>line(c,t)).join('');}
+    else for(const [c,t] of s.out){await wait(t===''?60:c==='warn'?700:c==='p'?420:130);if(me!==job)return;h+=line(c,t);out.innerHTML=h+'<span class="cur"></span>';out.scrollTop=out.scrollHeight}
+    if(me!==job)return;out.innerHTML=h+`\n<span class="p">${esc(P)}</span><span class="cur"></span>`;out.scrollTop=out.scrollHeight;run.disabled=false;rl.textContent='Run again';
+  }
+  function tab(k,auto){job++;cur=k;tabs.forEach(x=>x.setAttribute('aria-selected',x.dataset.s===k));note.textContent=S[k].note;out.innerHTML=head(S[k])+'<span class="cur"></span>';run.disabled=false;rl.textContent='Run';if(auto)setTimeout(()=>{if(d.open&&cur===k)play()},500)}
+  tabs.forEach(t=>t.addEventListener('click',()=>tab(t.dataset.s,false)));
+  tabs[0].parentElement.addEventListener('keydown',e=>{const i=[...tabs].findIndex(x=>x.dataset.s===cur),n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!n)return;const t=tabs[(i+n+tabs.length)%tabs.length];t.focus();tab(t.dataset.s,false)});
+  run.addEventListener('click',play);
+  tab('host',false);
 })();
 </script>
 </body>

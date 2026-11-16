@@ -27,6 +27,7 @@ const files = walk(dist);
 for (const f of [
   "index.html", "card.html", "404.html", profile.resumeFile, profile.vcardFile, "og.png", "favicon.svg", "favicon-16.png", "favicon-32.png", "favicon-48.png", "apple-touch-icon.png",
   "hero/reel-poster.webp", "images/arvin-portrait-224.webp",
+  ...["techdesk", "audit-table", "event-sign"].flatMap((n) => [600, 930].map((w) => `images/pageant-${n}-${w}.webp`)),
   "hero/bunny-loop-720p.webm", "hero/bunny-loop-720p.mp4", "hero/bunny-loop-poster.webp", "hero/bunny-loop-still.webp",
   ...findPages().map((p) => `${p}index.html`),
 ]) {
