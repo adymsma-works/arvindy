@@ -240,13 +240,14 @@ html[data-theme=dark]{--tty:#1B1F25;--tty-top:#232830;--tty-ring:rgba(255,255,25
 .tty.arm.go .cmd{width:14ch;animation:type .65s steps(14) both}
 @keyframes type{from{width:0}}
 
-/* contact band: the day's list on a notepad. Cross a chore off (a pen stroke, a tally mark) and the pad answers honestly.
+/* contact band: the bunny asks three questions on the pad; the taps build the first message. Nothing is stored or sent from this page.
    Light: a deeper sand desk with a white pad. Dark: a slate desk under one soft lamp, with a lit slate pad. No logo mark in here. */
 .cta{position:relative;overflow:hidden;background-color:var(--cta);background-image:var(--cta-lamp);color:var(--cta-ink);border-radius:28px;padding:56px 64px;box-shadow:inset 0 0 0 1px var(--cta-ring);
   display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:". chores" "head chores" "btns chores" ". chores";grid-template-rows:1fr auto auto 1fr;gap:0 64px}
 .cta-head{grid-area:head}
 .cta-head h2{max-width:13ch}
-.cta-head p{color:var(--cta-ink-2);margin-top:14px}
+.cta-head p{color:var(--cta-ink-2);margin-top:14px;max-width:38ch}
+.cta-fine{flex-basis:100%;margin-top:2px;font-size:13px;color:var(--cta-ink-2)}
 .cta-btns{grid-area:btns;display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .cta .btn-main{background:var(--cta-btn);color:var(--cta-btn-ink)}
 .cta .btn-dline{border:1px solid var(--cta-edge);color:var(--cta-ink)}
@@ -254,29 +255,7 @@ html[data-theme=dark]{--tty:#1B1F25;--tty-top:#232830;--tty-ring:rgba(255,255,25
 .cta-pick{grid-area:chores;position:relative;min-width:0}
 .cta-pick::before{content:"";position:absolute;inset:0;border-radius:14px;background:var(--pad-under);box-shadow:var(--pad-under-ring);transform:rotate(2.2deg)}
 .pad{position:relative;border-radius:14px;background:var(--pad);color:var(--pad-ink);padding:26px 28px 24px;box-shadow:var(--pad-shadow)}
-.chore-h{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pad-ink-2);margin:0 0 8px}
-.chores{display:grid}
-.chore{display:grid;grid-template-columns:20px 1fr;gap:14px;align-items:center;min-height:48px;padding:8px 0;border:0;border-bottom:1px solid var(--pad-rule);background:none;text-align:left;font-size:16px;font-weight:600;line-height:1.35;color:var(--pad-ink)}
-.chore::before{content:"";width:20px;height:20px;border-radius:6px 7px 6px 8px;box-shadow:inset 0 0 0 1.5px var(--pad-box);transition:background-color .2s,box-shadow .2s}
-.chore:hover::before{box-shadow:inset 0 0 0 1.5px var(--pad-ink)}
-/* the strike is a pen stroke (an inline SVG line) drawn left to right over the words. The script lays a see-through copy of the
-   label on top (.pen, hidden from screen readers) so the stroke sits above the text and follows it onto a second line. */
-.chore>span{position:relative;transition:color .2s}
-.chore .pen{position:absolute;inset:0;color:transparent;pointer-events:none;user-select:none}
-.chore .pen i{font-style:normal;padding:0 4px;margin:0 -4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 5.6C14 3.4 24 7 37 5.2S61 3.6 74 5.4 90 4.2 99 4.9' fill='none' stroke='%23FF5A1F' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 58%/0% .6em;transition:background-size .38s var(--ease)}
-.chore[aria-pressed=true]{color:var(--pad-ink-3)}
-.chore[aria-pressed=true] .pen i{background-size:100% .6em}
-.chore[aria-pressed=true]::before{box-shadow:none;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.2 10.6c1.2 1 2.1 2 3 3.2 1.6-3 3.6-5.4 6.4-7.6' fill='none' stroke='%2315181D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
-/* tally: one pen mark per chore the visitor crossed off, nothing else is counted */
-.tally{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:13px;font-weight:600;color:var(--pad-ink-2)}
-.tally svg{flex:none;width:46px;height:24px;color:var(--pad-ink);overflow:visible}
-.tally path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .32s var(--ease),opacity .1s}
-.tally path.on{stroke-dashoffset:0;opacity:1}
-.tally path:last-child{stroke:var(--orange)}
-.chore-a{min-height:4.65em;font-size:15px;line-height:1.55;color:var(--pad-ink-2)}
-.chore-a.on{color:var(--pad-ink)}
-.chore-a.swap{animation:in .4s var(--ease) both}
-@media (max-width:860px){.cta{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "chores" "btns";grid-template-rows:none;gap:28px}.cta-btns{margin-top:0}.cta-head h2{max-width:none}.chore-a{min-height:6.2em}}
+@media (max-width:860px){.cta{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "chores" "btns";grid-template-rows:none;gap:28px}.cta-btns{margin-top:0}.cta-head h2{max-width:none}}
 footer{padding:40px 0;font-size:14px;color:var(--ink-2)}
 .foot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}.foot nav{display:flex;flex-wrap:wrap;gap:4px 8px}.foot nav a{display:inline-block;padding:4px 6px;min-height:24px;text-underline-offset:3px}
 .draft{background:#FFF8E6;border-bottom:1px solid #F0E2B8;font-size:13px;padding:8px 0;color:#5C4A12}
@@ -759,6 +738,129 @@ dialog.cs::backdrop{background:rgba(21,24,29,.5);-webkit-backdrop-filter:blur(3p
   .cs-story li{grid-template-columns:minmax(0,1fr);gap:2px}
   .cs-out{height:420px;font-size:12px;padding:14px}
 }
+/* ===== the bunny guide (round 5 mock-up): beside my name in the hero, in the contact card, and walking through the build window ===== */
+/* avatar: transparent bunny; click = dance like the hero video (bob to the beat, sway, notes), click again = stop */
+.buddy{position:relative;flex:none;width:52px;height:58px;padding:0;border:0;background:none;cursor:pointer;border-radius:12px;outline-offset:4px;-webkit-tap-highlight-color:transparent}
+.buddy-in{position:absolute;inset:0;display:block;transform-origin:50% 100%;transition:transform .2s ease}
+.buddy img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.buddy .shut{position:absolute;inset:0;opacity:0}
+.buddy.playing .shut,.buddy.idle .shut{opacity:1}.buddy.playing .awake,.buddy.idle .awake{opacity:0}   /* eyes close for the music */
+.buddy .shut,.buddy .awake{transition:opacity .25s}
+/* idle: nobody has moved for 6 s, so he listens to his music: slow nod, a note now and then */
+.buddy.idle:not(.playing) .buddy-in{animation:nod 1.6s ease-in-out infinite}
+.buddy.idle:not(.playing) .n1{animation:note 3.2s ease-out infinite}
+.buddy.idle:not(.playing) .n2{animation:note 3.2s ease-out 1.6s infinite}
+@keyframes nod{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(1px)}}
+.buddy-shadow{position:absolute;left:18%;right:18%;bottom:-6px;height:6px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(3px)}
+.buddy .note{position:absolute;top:14px;font-size:14px;line-height:1;color:var(--orange);opacity:0;pointer-events:none}
+.buddy .n1{left:-8px}.buddy .n2{right:-10px}.buddy .n3{left:22px}
+.buddy:hover .buddy-in{transform:translateY(-2px)}
+.buddy.playing .buddy-in{animation:sway 1s ease-in-out infinite}
+.buddy.playing img{animation:bob .5s cubic-bezier(.3,0,.3,1) infinite alternate}
+.buddy.playing .buddy-shadow{animation:shad .5s cubic-bezier(.3,0,.3,1) infinite alternate}
+.buddy.playing .n1{animation:note 2s ease-out infinite}
+.buddy.playing .n2{animation:note 2s ease-out .7s infinite}
+.buddy.playing .n3{animation:note 2s ease-out 1.4s infinite}
+@keyframes float{50%{transform:translateY(-3px)}}
+@keyframes bob{from{transform:translateY(0) scale(1.03,.97)}to{transform:translateY(-5px) scale(.98,1.02)}}
+@keyframes shad{to{transform:scaleX(.8);opacity:.6}}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes note{0%{opacity:0;transform:translateY(0) rotate(-10deg)}20%{opacity:1}100%{opacity:0;transform:translateY(-26px) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.buddy.playing .note,.buddy.idle .note{opacity:1;animation:none}.buddy.idle .buddy-in{animation:none}}
+/* bunny menu: opens under the bunny when he is clicked; Esc or a click outside closes it */
+.who{position:relative;width:fit-content;max-width:100%}
+.bmenu{position:absolute;top:calc(100% + 10px);left:0;z-index:20;width:min(320px,calc(100vw - 32px));padding:14px;border-radius:16px;
+  background:#15181D;color:#F5F6F7;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 24px 50px -20px rgba(10,12,16,.6);animation:in .25s var(--ease) both}
+.bmenu::before{content:"";position:absolute;top:-6px;left:var(--ax,22px);width:12px;height:12px;background:#15181D;transform:rotate(45deg);border-radius:2px}
+.bmenu p{position:relative;font-size:14.5px;line-height:1.5;margin-bottom:10px;padding-right:36px}
+.bmenu button{display:block;width:100%;text-align:left;padding:10px 12px;margin-top:4px;border:0;border-radius:10px;background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer}
+.bmenu button:hover,.bmenu button:focus-visible{background:rgba(255,90,31,.22)}
+.bmenu b{display:block;font-size:14px;font-weight:700}
+.bmenu small,.top .who .bmenu small,html[data-opt] .top .who .bmenu small{display:block;margin-top:1px;font-size:12.5px;color:#B9BEC6}
+/* a visible way to close his menu (Esc and a click outside also close it) */
+.bmenu .bmenu-x{position:absolute;top:8px;right:8px;width:32px;height:32px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;background:transparent;color:#B9BEC6}
+.bmenu .bmenu-x:hover,.bmenu .bmenu-x:focus-visible{background:rgba(255,255,255,.12);color:#fff}
+.bmenu-x svg{width:14px;height:14px}
+.cta-pick:has(.bchat)::before{transform:rotate(1deg)}   /* the chat card is tall: the sheet under it leans less */
+/* phone: the menu opens in the page flow (it pushes the headline down), so it never sits on top of the hero buttons or the reel */
+@media (max-width:600px){.who{flex-wrap:wrap}.bmenu{position:relative;top:0;flex-basis:100%;width:auto;margin-top:-2px}}
+/* photo, name, bunny: one row, one height (56 px), centred on the same line */
+.who .buddy{width:50px;height:56px;margin-left:8px;align-self:center}
+.who .buddy-shadow{bottom:-4px;height:5px;background:rgba(0,0,0,.18)}
+.who .buddy img{filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))}
+/* bunny chat (contact): bunny on the left, visitor on the right, answer chips under the last question */
+.bchat{display:flex;flex-direction:column;min-height:420px}
+.chat-top{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--pad-rule)}
+.chat-av{flex:none;width:36px;height:40px;object-fit:contain;transform-origin:50% 100%}
+.chat-av.hop{animation:cs-hop .55s cubic-bezier(.3,0,.3,1)}
+.chat-top b{display:block;font-size:14.5px;line-height:1.3}
+.chat-top small{display:block;font-size:12px;color:var(--pad-ink-3)}
+.chat-reset{margin-left:auto;flex:none;white-space:nowrap;min-height:32px;padding:0 12px;border:1px solid var(--pad-rule);border-radius:999px;background:transparent;color:var(--pad-ink-2);font:600 12.5px Manrope,sans-serif;cursor:pointer}
+.chat-reset:hover{border-color:var(--pad-box)}
+.chat-log{display:flex;flex-direction:column;gap:8px;padding:16px 0 12px}
+.cm{max-width:88%;padding:10px 14px;font-size:14.5px;line-height:1.5;animation:in .3s var(--ease) both}
+.cm.b{align-self:flex-start;border-radius:4px 16px 16px 16px;background:color-mix(in srgb,var(--pad-ink) 7%,var(--pad));color:var(--pad-ink)}
+.cm.b strong{font-weight:700}
+.cm.u{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--pad-ink);color:var(--pad);font-weight:600}
+.cm.typing{display:flex;gap:4px;padding:15px 14px}
+.cm.typing i{width:6px;height:6px;border-radius:50%;background:var(--pad-ink-3);animation:dots 1s ease-in-out infinite}
+.cm.typing i:nth-child(2){animation-delay:.15s}.cm.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dots{50%{transform:translateY(-3px);opacity:.5}}
+.bchat .mnote{margin-top:16px}
+@media (prefers-reduced-motion:reduce){.cm,.chat-av.hop{animation:none}}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{min-height:36px;padding:0 13px;border:1px solid var(--pad-rule);border-radius:999px;background:transparent;font:600 14px/1 Manrope,sans-serif;color:var(--pad-ink);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.opt:hover{border-color:var(--pad-box)}
+.opt[aria-pressed=true]{background:var(--pad-ink);border-color:var(--pad-ink);color:var(--pad)}
+.mnote{margin-top:20px;padding-top:18px;border-top:1px solid var(--pad-rule)}
+.mnote-to{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;font-weight:600;color:var(--pad-ink-3)}
+.bubble{margin:10px 0 0 auto;max-width:94%;padding:12px 15px;border-radius:18px 18px 4px 18px;background:var(--orange);color:#15181D;font-size:15px;line-height:1.5}
+.bubble .gap{display:inline-block;min-width:4.5em;border-bottom:1.5px dashed rgba(21,24,29,.5);vertical-align:-.15em;height:1em}
+.bubble b{font-weight:700}
+.bubble b.new{animation:in .35s var(--ease) both}
+/* bunny guide (scroll-driven): the visitor scrolls, the bunny walks to the part in view and says its line. He walks inside the window (it lives in .cs-body, so it scrolls with the content) and stands on
+   the top edge of each part it explains, with a speech bubble. Scrolling by hand still works. */
+.cs-body{position:relative}
+.cs-walker{position:absolute;left:0;top:0;z-index:5;width:56px;height:62px;pointer-events:none;
+  transition:transform var(--walk,900ms) cubic-bezier(.45,.05,.4,1)}
+.cs-walker img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.28))}
+.cs-walker.walking img{animation:cs-step .32s ease-in-out infinite alternate}
+@keyframes cs-step{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-7px) rotate(6deg)}}
+.cs-walker:not(.walking) img{animation:float 4s ease-in-out infinite}
+.cs-bub{position:absolute;left:0;top:0;width:min(330px,calc(100vw - 52px));padding:14px 16px 12px;border-radius:16px;
+  background:#15181D;color:#F5F6F7;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 40px -18px rgba(10,12,16,.6);pointer-events:auto;
+  opacity:0;transform:translateY(6px) scale(.97);transition:opacity .2s,transform .2s}
+.cs-walker.talk .cs-bub{opacity:1;transform:none}
+.cs-bub p{font-size:14.5px;line-height:1.5}
+.cs-bub-f{display:flex;align-items:center;gap:6px;margin-top:10px}
+.cs-hint{flex:1;font-size:12.5px;color:rgba(255,255,255,.6)}
+.cs-hint[hidden]{display:block;visibility:hidden}
+/* scroll progress: a thin orange line under the window bar, filled by how far the visitor has scrolled */
+.cs-bar{position:relative}
+.cs-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--orange);transform-origin:0 50%;transform:scaleX(0)}
+.cs-bub button{min-height:32px;padding:0 12px;border:0;border-radius:999px;font:600 12.5px Manrope,sans-serif;cursor:pointer}
+.cs-gx{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85)}
+.cs-gx:hover,.cs-gx:focus-visible{background:rgba(255,255,255,.16);color:#fff}
+.cs-again{position:absolute;right:22px;bottom:18px;z-index:6;display:none;width:56px;height:62px;padding:0;border:0;background:none;cursor:pointer}
+/* tour done: he listens to his music (eyes closed, nod, notes); a click starts the walk again */
+.cs-again img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.28));animation:nod 1.6s ease-in-out infinite}
+.cs-again .note{position:absolute;top:6px;font-size:15px;line-height:1;color:var(--orange);opacity:0;pointer-events:none}
+.cs-again .n1{left:-6px;animation:note 2.4s ease-out infinite}.cs-again .n2{right:-6px;animation:note 2.4s ease-out 1.2s infinite}
+.cs-again:hover img,.cs-again:focus-visible img{animation-duration:.8s}
+.cs-again:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.cs-again img{animation:none}.cs-again .note{animation:none;opacity:1}}
+dialog.cs.mini .cs-again{display:inline-flex}
+dialog.cs.mini .cs-walker{display:none}
+.cs-spot{outline:2px solid var(--orange);outline-offset:6px;border-radius:12px}
+/* idle: the visitor stopped scrolling for 8 s, so he closes his eyes and listens to his music; any scroll wakes him */
+.cs-walker img.shut{position:absolute;left:0;top:0;opacity:0}
+.cs-walker.idle img.shut{opacity:1}.cs-walker.idle img:not(.shut){opacity:0}
+.cs-walker.idle:not(.walking) img{animation:nod 1.6s ease-in-out infinite}
+.cs-walker .note{position:absolute;top:4px;font-size:15px;line-height:1;color:var(--orange);opacity:0;pointer-events:none}
+.cs-walker .n1{left:-4px}.cs-walker .n2{right:-4px}
+.cs-walker.idle .n1{animation:note 2.4s ease-out infinite}.cs-walker.idle .n2{animation:note 2.4s ease-out 1.2s infinite}
+@media (prefers-reduced-motion:reduce){.cs-walker{transition:none}.cs-walker img{animation:none!important}.cs-walker.idle .note{animation:none;opacity:1}}
+@media (max-width:700px){.cs-walker{width:46px;height:51px}.cs-bub p{font-size:14px}}
 </style>
 </head>
 <body>
@@ -800,7 +902,14 @@ try { if (sessionStorage.getItem('splash')) { sessionStorage.removeItem('splash'
 
   <header class="hero">
     <div>
-      <div class="who"><img class="me" src="/images/arvin-portrait-224.webp" width="56" height="56" alt="Photo of Arvin Dy"><div><strong>Arvin Dy</strong><small>AI Engineer · Cebu</small></div></div>
+      <div class="who"><img class="me" src="/images/arvin-portrait-224.webp" width="56" height="56" alt="Photo of Arvin Dy"><div><strong>Arvin Dy</strong><small>AI Engineer · Cebu</small></div><button class="buddy" id="buddy" type="button" aria-expanded="false" aria-controls="bmenu" aria-label="Talk to my bunny"><span class="buddy-in"><img class="awake" src="/images/bunny-awake.webp" width="218" height="240" alt="" draggable="false"><img class="shut" src="/images/bunny-avatar.webp" width="218" height="240" alt="" draggable="false"></span><span class="buddy-shadow" aria-hidden="true"></span><span class="note n1" aria-hidden="true">♪</span><span class="note n2" aria-hidden="true">♫</span><span class="note n3" aria-hidden="true">♪</span></button>
+      <!-- bunny menu: pre-written, no AI. Lines by Claude: Arvin checks the Bisaya. -->
+      <div class="bmenu" id="bmenu" hidden><p>Uy, nakamata ko! I'm Arvin's bunny. Unsa'y gusto nimo makita?</p>
+        <button type="button" data-do="tour" data-open="build" aria-haspopup="dialog"><b>Walk me through a real build</b><small>The pageant scoring network, step by step</small></button>
+        <button type="button" data-do="chat"><b>Help me message Arvin</b><small>Three taps, and I write your first message</small></button>
+        <button type="button" data-do="dance"><b>Play your music</b><small>Eyes closed, headphones on</small></button>
+        <button type="button" class="bmenu-x" data-do="close" aria-label="Close the bunny's menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div></div>
       <h1><span class="l">Built with a brain.</span> <span class="l">Reviewed by me,</span> <span class="o">an AI Engineer.</span></h1>
       <p class="lede">Websites, systems and apps. I check every line before it ships.</p>
       <div class="hero-btns"><a class="btn btn-main" href="#contact">Message me</a><a class="btn btn-ghost" href="#demos">See the work</a></div>
@@ -1110,20 +1219,17 @@ try { if (sessionStorage.getItem('splash')) { sessionStorage.removeItem('splash'
 </div></section>
 
 <div class="wrap" id="contact"><div class="cta">
-  <div class="cta-head"><h2>Tell me what slows your day down.</h2><p>Usually reply within a day.</p></div>
-  <div class="cta-pick"><div class="pad">
-    <p class="chore-h" id="choreH">Sounds like your day? Cross it off.</p>
-    <div class="chores" id="chores" role="group" aria-labelledby="choreH">
-      <button class="chore" type="button" aria-pressed="false" data-c="price"><span>Answering the same price question all day</span></button>
-      <button class="chore" type="button" aria-pressed="false" data-c="orders"><span>Copying orders from chat into a notebook</span></button>
-      <button class="chore" type="button" aria-pressed="false" data-c="remind"><span>Reminding customers about tomorrow</span></button>
-      <button class="chore" type="button" aria-pressed="false" data-c="totals"><span>Adding up scores or totals by hand</span></button>
-      <button class="chore" type="button" aria-pressed="false" data-c="other"><span>Something else entirely</span></button>
-    </div>
-    <p class="tally"><span id="tallyN">Nothing crossed off yet</span><svg id="tallyM" viewBox="0 0 46 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M7 4c.7 5.2-.5 10.8.3 16"/><path pathLength="1" d="M16 3.6c-.6 5.6.7 11-.2 16.6"/><path pathLength="1" d="M25 4.2c.8 5.2-.6 10.4.2 15.8"/><path pathLength="1" d="M34 3.6c-.5 5.8.6 11 0 16.4"/><path pathLength="1" d="M2.5 17.6C15 13.4 28 9.4 43 5.6"/></svg></p>
-    <p class="chore-a" id="choreA" role="status">Pick one and I will say honestly what a small workflow can take over, and what it can't.</p>
+  <div class="cta-head"><h2>Tell me what slows your day down.</h2><p>My bunny asks three quick questions and writes your first message to me. Change any word before you send it. I usually reply within a day, in Bisaya or English.</p></div>
+  <!-- bunny chat: pre-written questions and answers (no AI, nothing stored or sent). -->
+  <div class="cta-pick"><div class="pad bchat" id="bchat">
+    <div class="chat-top"><img class="chat-av" id="chatAv" src="/images/bunny-awake.webp" width="218" height="240" alt=""><div><b>Arvin's bunny</b><small>Guide · pre-written replies, not AI</small></div>
+      <button class="chat-reset" id="chatReset" type="button" hidden>Start over</button></div>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="opts" id="chatOpts" role="group" aria-label="Your answer"></div>
+    <div class="mnote" id="mnote" hidden><p class="mnote-to"><span>To: Yapliong on Messenger</span><span>Your draft</span></p><p class="bubble" id="msg"></p></div>
   </div></div>
-  <div class="cta-btns"><a class="btn btn-main" href="mailto:{{EMAIL}}?subject=I%20want%20this%20for%20my%20shop">I want this for my shop</a><a class="btn btn-dline" href="{{FACEBOOK}}" rel="noopener">Message me on Facebook</a></div>
+  <div class="cta-btns"><a class="btn btn-main" id="msgGo" href="https://m.me/61596157541965" target="_blank" rel="noopener">Message me on Messenger</a><a class="btn btn-dline" href="mailto:{{EMAIL}}?subject=I%20want%20this%20for%20my%20shop">I want this for my shop</a>
+    <p class="cta-fine" id="msgFine">Tapping the button copies your draft. Paste it in the chat.</p></div>
 </div></div>
 <footer><div class="wrap foot"><span>© 2026 Arvin Dy · Open for sideline projects (outside HR and payroll)</span><nav aria-label="More"><a href="{{SITE_URL}}about/">About</a><a href="{{SITE_URL}}resume/">Resume</a><a href="{{SITE_URL}}uses/">Uses</a><a href="{{SITE_URL}}contact/">Contact</a></nav></div></footer>
 <!-- ================= BUILD WINDOW (pageant). Copy by Claude from Arvin's account + his real HOST.bat / ENCODER.bat / RETURN-ROUTER.bat.
@@ -1132,6 +1238,10 @@ try { if (sessionStorage.getItem('splash')) { sessionStorage.removeItem('splash'
   <div class="cs-bar"><span class="cs-prog" id="cs-prog" aria-hidden="true"></span><p>pageant-scoring-network · how it was built</p><button class="cs-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
   <div class="cs-body">
     <span class="cs-k">Miss Asia Pacific International 2026 · IT, audit team</span>
+    <!-- bunny guide (round 5 lines, unchanged): Arvin checks every Bisaya/Tagalog word. -->
+    <div class="cs-walker" id="cs-walker"><div class="cs-bub" role="status" aria-live="polite"><p id="cs-say"></p>
+      <div class="cs-bub-f"><span class="cs-hint" id="cs-hint">Scroll down &darr;</span><button class="cs-gx" id="cs-gx" type="button">Skip</button></div></div>
+      <img src="/images/bunny-awake.webp" width="218" height="240" alt="" draggable="false"><img class="shut" src="/images/bunny-avatar.webp" width="218" height="240" alt="" draggable="false"><span class="note n1" aria-hidden="true">&#9834;</span><span class="note n2" aria-hidden="true">&#9835;</span></div>
     <h3 id="cs-h">Five laptops, one workbook, no internet.</h3>
     <p class="cs-lede">How five laptops shared one scoring workbook on both pageant nights. Switch between the drive and the venue, then run each script to see what it printed.</p>
 
@@ -1200,6 +1310,7 @@ try { if (sessionStorage.getItem('splash')) { sessionStorage.removeItem('splash'
       </ol>
     </div>
   </div>
+  <button class="cs-again" id="cs-again" type="button" aria-label="Walk me through again" title="Walk me through again"><img src="/images/bunny-avatar.webp" width="218" height="240" alt=""><span class="note n1" aria-hidden="true">&#9834;</span><span class="note n2" aria-hidden="true">&#9835;</span></button>
 </dialog>
 
 <script>
@@ -1502,31 +1613,68 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting && !run) { start('pr
   draw(); setInterval(draw, 30000);
 })();
 
-// Contact band: cross a chore off the list, the card answers with what a small workflow could take over (and what is not built yet).
-// Plain toggle buttons (aria-pressed) and a polite status line; the tally counts only what the visitor crossed off. Nothing is stored or sent.
+// Contact band: the bunny asks three questions, one at a time; taps build the first message. The draft bubble shows it as it
+// will arrive; the button copies it and opens my Page's chat (m.me can't prefill text reliably, so the visitor pastes).
+// Pre-written lines only: no AI, nothing stored or sent.
 (() => {
-  const box = document.getElementById('chores'), out = document.getElementById('choreA'), tn = document.getElementById('tallyN'), tm = document.getElementById('tallyM');
-  if (!box || !out) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, idle = out.textContent, none = tn ? tn.textContent : '', all = box.querySelectorAll('.chore').length;
+  const chat = document.getElementById('bchat'), go = document.getElementById('msgGo'), fine = document.getElementById('msgFine');
+  if (!chat || !go) return;
+  const log = document.getElementById('chatLog'), opts = document.getElementById('chatOpts'), note = document.getElementById('mnote'),
+        msg = document.getElementById('msg'), reset = document.getElementById('chatReset'), av = document.getElementById('chatAv');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, fine0 = fine.textContent;
+  const Q = [
+    { k: 'biz', ask: "Kumusta! I'm Arvin's bunny. Three quick taps and I'll write your first message to him. Unsa imong negosyo? What do you run?",
+      opts: [['Online shop', 'an online shop'], ['Clinic', 'a clinic'], ['Food business', 'a food business'], ['Church', 'a church ministry'], ['Something else', 'a small business']] },
+    { k: 'job', ask: 'Nindot! What eats your day?',
+      opts: [['Price questions', 'answering the same price questions', 'price'], ['Orders from chat', 'copying orders from chat into a notebook', 'orders'],
+             ['Reminders', 'reminding people about their bookings', 'remind'], ['Totals by hand', 'adding up totals by hand', 'totals'], ['Something else', "something I'll explain in my next message", 'other']] },
+    { k: 'time', ask: 'Grabe, kapoy na! How long does it take each day?',
+      opts: [['Under an hour', 'under an hour'], ['1–3 hours', 'one to three hours'], ['Half my day', 'half my day or more']] },
+  ];
   const SAY = {
-    price:  'A reply that reads your own price list can take this one. You step in only when someone wants to order. That is the demo at the top of this page.',
-    orders: 'Each order can land as a row in your Google Sheet, with an email to you. The demo above already logs every message that way.',
-    remind: 'A message sent the day before can take this one. The clinic reminder demo is not built yet, so for now I can only describe it.',
-    totals: 'A sheet that adds itself up as the numbers come in. The pageant scoring demo is not built yet, so no promises until it is.',
-    other:  'Tell me in one message. If a workflow can\'t do it well, I will say so before any work starts.',
+    price:  '<strong>Kaya na!</strong> A reply that reads your own price list answers the repeats, and you step in when someone wants to order. That\'s the demo at the top of this page.',
+    orders: '<strong>Oo, kaya.</strong> Each order can land as a row in your Google Sheet, with an email to you. The demo above logs every message that way.',
+    remind: '<strong>Kaya, pero wala pa nahimo.</strong> A message the day before each booking. Arvin can describe it now and build it with you.',
+    totals: '<strong>Oo.</strong> A sheet that adds itself up as the numbers come in. The pageant scoring network under Work is the same idea, built for one event.',
+    other:  '<strong>Basin.</strong> Tell Arvin in one message. If a workflow can\'t do it well, he\'ll say so before any work starts.',
   };
-  box.querySelectorAll('.chore > span').forEach(t => { const p = document.createElement('span'), i = document.createElement('i');
-    p.className = 'pen'; p.setAttribute('aria-hidden', 'true'); i.textContent = t.textContent; p.append(i); t.append(p); }); // the pen stroke's layer
-  box.addEventListener('click', e => {
-    const b = e.target.closest('.chore'); if (!b) return;
-    const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
-    const done = [...box.querySelectorAll('.chore[aria-pressed=true]')];
-    const key = on ? b.dataset.c : (done.length ? done[done.length - 1].dataset.c : null);
-    out.textContent = key ? SAY[key] : idle; out.classList.toggle('on', !!key);
-    if (tn) tn.textContent = done.length ? done.length + ' of ' + all + ' crossed off' : none;
-    if (tm) [...tm.children].forEach((p, i) => p.classList.toggle('on', i < done.length));
-    if (!still) { out.classList.remove('swap'); void out.offsetWidth; out.classList.add('swap'); }
+  let pick = {}, step = 0, job = 0;
+  const h = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const add = (cls, html) => { const p = document.createElement('p'); p.className = 'cm ' + cls; p.innerHTML = html; log.append(p); return p; };
+  const hop = () => { av.classList.remove('hop'); void av.offsetWidth; av.classList.add('hop'); };
+  async function bunny(html) {
+    const me = job;
+    if (!still) { const t = add('b typing', '<i></i><i></i><i></i>'); await wait(650); t.remove(); if (me !== job) return false; }
+    add('b', html); hop(); return true;
+  }
+  async function ask() {
+    const q = Q[step]; opts.innerHTML = ''; if (!await bunny(q.ask)) return;
+    opts.innerHTML = q.opts.map(([l, v, c]) => `<button class="opt" type="button" data-v="${h(v)}"${c ? ` data-c="${c}"` : ''}>${h(l)}</button>`).join('');
+  }
+  async function finish() {
+    if (!await bunny(SAY[pick.job.c])) return;
+    if (!await bunny('Here\'s your message to Arvin. Tap <strong>Message me on Messenger</strong>: it copies the text, so you just paste it in the chat.')) return;
+    msg.textContent = text(); note.hidden = false;
+  }
+  const text = () => `Hi Arvin! I run ${pick.biz ? pick.biz.v : 'a small business'}. The part that eats my day is ${pick.job ? pick.job.v : 'something I\'ll explain'}`
+    + (pick.time ? `, about ${pick.time.v} a day` : '') + '. Could a workflow take that off my hands?';
+  opts.addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b) return; const q = Q[step];
+    pick[q.k] = { v: b.dataset.v, c: b.dataset.c }; opts.innerHTML = ''; add('u', h(b.textContent)); reset.hidden = false;
+    step++; step < Q.length ? ask() : finish();
   });
+  reset.addEventListener('click', () => { job++; pick = {}; step = 0; log.innerHTML = ''; note.hidden = true; reset.hidden = true; fine.textContent = fine0; ask(); });
+  // copy inside the same tap, before the new tab takes focus; old browsers fall back to a hidden textarea
+  go.addEventListener('click', () => {
+    if (!Object.keys(pick).length) return; const t = text();
+    const old = () => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); try { document.execCommand('copy'); } catch (err) {} a.remove(); };
+    try { navigator.clipboard.writeText(t).catch(old); } catch (err) { old(); }
+    fine.textContent = 'Copied. Paste it in the chat that just opened.';
+  });
+  // the bunny starts talking when the card comes into view, so the visitor sees him type
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); ask(); } }, { threshold: .4 }).observe(chat);
+  else ask();
 })();
 
 // How I work console: the log lines come in once, when the pane scrolls into view. The text is in the page from the
@@ -1571,7 +1719,7 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting && !run) { start('pr
   document.querySelectorAll('[data-open="build"]').forEach(b=>b.addEventListener('click',()=>{opener=b;d.showModal();d.querySelector('.cs-body').scrollTop=0;tab('host',!still)}));
   d.querySelector('[data-close]').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close()});            // click outside the window closes it
-  d.addEventListener('close',()=>{job++;opener&&opener.focus()});
+  d.addEventListener('close',()=>{job++;const o=opener&&opener.offsetParent?opener:document.getElementById('buddy');o&&o.focus()}); // opened from the bunny's menu: focus goes back to him
   const pg=d.querySelector('#cs-prog'),bd=d.querySelector('.cs-body');                      // scroll progress line
   bd.addEventListener('scroll',()=>{const m=bd.scrollHeight-bd.clientHeight;pg.style.transform=`scaleX(${m>0?Math.min(1,bd.scrollTop/m):0})`},{passive:true});
   // diagram
@@ -1623,6 +1771,134 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting && !run) { start('pr
   tabs[0].parentElement.addEventListener('keydown',e=>{const i=[...tabs].findIndex(x=>x.dataset.s===cur),n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!n)return;const t=tabs[(i+n+tabs.length)%tabs.length];t.focus();tab(t.dataset.s,false)});
   run.addEventListener('click',play);
   tab('host',false);
+})();
+</script>
+<script>
+// bunny: idle = he listens to music by himself (eyes closed, visual only); click = eyes open + his menu;
+// "Play your music" = the dance, one loop of the hero video (10 s)
+(() => {
+  const b = document.getElementById('buddy'); let t;
+  const m = document.getElementById('bmenu');
+  const set = on => { b.classList.toggle('playing', on); clearTimeout(t); if (on) t = setTimeout(() => set(false), 10000); else nap(); };   // dance over: 6 s, then he naps
+  const menu = on => { m.hidden = !on; b.setAttribute('aria-expanded', on); if (on) { m.style.setProperty('--ax', (b.offsetLeft + b.offsetWidth / 2 - 6) + 'px'); m.querySelector('button').focus(); } };
+  // a click always opens his eyes and his menu (asleep or dancing too); a second click closes the menu
+  b.addEventListener('click', () => {
+    const wasAway = b.classList.contains('idle') || b.classList.contains('playing');
+    b.classList.remove('idle'); set(false); menu(wasAway ? true : m.hidden);
+  });
+  m.addEventListener('click', e => {
+    const a = e.target.closest('[data-do]'); if (!a) return; menu(false);
+    if (a.dataset.do === 'dance') set(true);
+    if (a.dataset.do === 'close') b.focus();                   // 'tour' opens the build window by itself (data-open on the button)
+    if (a.dataset.do === 'chat') document.getElementById('contact').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { menu(false); b.focus(); } });
+  addEventListener('pointerdown', e => { if (!m.hidden && !m.contains(e.target) && !b.contains(e.target)) menu(false); });
+  // idle: 6 s after the last click, tap, scroll or key he closes his eyes and listens to his music.
+  // Mouse movement alone does not count (a resting hand jiggles it), and once asleep only a click on him wakes him.
+  // Music is visual only (eyes closed, nod, notes): no sound. He does not nap in the middle of a dance.
+  let idle; function nap() { clearTimeout(idle); idle = setTimeout(() => { if (!document.hidden && m.hidden && !b.classList.contains('playing')) b.classList.add('idle'); else nap(); }, 6000); }
+  const busy = () => { if (!b.classList.contains('idle')) nap(); };
+  ['pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, busy, { passive: true }));
+  nap();
+})();
+</script>
+<script>
+/* bunny guide: walks to each part of the build window and explains it. Facts only from the window's own text. */
+(()=>{
+  const d=document.getElementById('build'),wk=document.getElementById('cs-walker'); if(!d||!wk) return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $=q=>d.querySelector(q),body=$('.cs-body'),say=$('#cs-say'),hint=$('#cs-hint'),bar=$('#cs-prog');
+  const plan=k=>$(`[data-plan="${k}"]`).click();
+  const script=k=>{$(`.cs-tab[data-s="${k}"]`).click();setTimeout(()=>{if(d.open)$('#cs-run').click()},still?0:900)};
+  const STOPS=[
+    {t:"Hello! Ako si bunny ni Arvin. Scroll down lang, musunod ko nimo. Seven stops ra, mga one minute lang.",el:'#cs-h'},
+    {t:"Duha ka separate counts. Ang scores sa judges, sa official tabulator. Ang audit team ni Arvin, nag-check sa every score sa sariling network.",el:'.cs-flow'},
+    {t:"Sa biyahe: hotspot sa phone ni Arvin, walang internet. Gi-setup ug gi-test niya ang every encoder bisan traffic.",el:'.cs-net',go:()=>plan('road')},
+    {at:.55,t:"Pag-abot sa venue: ilang kaugalingong router, wala gihapoy internet. Host na lang ang kulang.",el:'.cs-net',go:()=>plan('venue')},
+    {t:"Tan-awa ni: mag-connect ang encoder. Name una, then ang saved address kung dili mo-respond.",el:'.cs-term',go:()=>script('enc')},
+    {t:"Locked down kaayo: walang internet, event Wi-Fi lang, ug one account na isa ra ka folder ang ma-touch.",el:'.cs-grid'},
+    {t:"Version 1 failed, oy! Naka-Public pa ang Wi-Fi sa encoders. Ang version 2, kusa na mo-switch to Private.",el:'.cs-story li:nth-child(2)'},
+    {t:"Both nights, walang lag! Mao ra na, salamat sa pag-tour. Music sa ko ha.",el:'.cs-story li:last-child'}
+  ];
+
+  let i=-1,spot=null,x=null,y=null,tm,endT;
+  // where the bunny stands: on the top edge of the target, near its right end (in .cs-body content coordinates)
+  function spotFor(el){
+    const b=body.getBoundingClientRect(),r=el.getBoundingClientRect(),w=wk.offsetWidth,h=wk.offsetHeight;
+    const right=Math.min(r.right-b.left+body.scrollLeft,body.clientWidth-8);
+    return {x:Math.max(8,right-w-14),y:r.top-b.top+body.scrollTop-h+4};
+  }
+  const bub=wk.querySelector('.cs-bub');
+  function bubAt(p){
+    const cw=body.clientWidth,w=wk.offsetWidth,h=wk.offsetHeight,bw=bub.offsetWidth,bh=bub.offsetHeight;
+    let l,t;
+    if(p.x>=bw+16){l=-bw-8;t=h-8-bh}                       // room on the left of the bunny
+    else if(cw-p.x-w>=bw+16){l=w+8;t=h-8-bh}               // room on the right
+    else{l=Math.max(8-p.x,Math.min(cw-8-bw-p.x,w-bw));t=-bh-6}  // narrow: above the bunny, kept inside
+    if(p.y+t<8)t=t===-bh-6?h+6:0;                          // too close to the top: below / level with the bunny
+    return {l,t};
+  }
+  // quick = follow the scroll (no walk animation, bubble stays open); otherwise a real walk to a new stop
+  function walkTo(p,quick){
+    const bp=bubAt(p);bub.style.translate=bp.l+'px '+bp.t+'px';   // translate, not left/top: moving the bubble is not a layout shift
+    if(quick){if(x!==null&&Math.abs(p.y-y)<1&&Math.abs(p.x-x)<1)return;wk.style.setProperty('--walk','0ms');}
+    else{if(x!==null&&Math.abs(p.y-y)<2&&Math.abs(p.x-x)<2){if(!wk.classList.contains('walking')&&!wk.classList.contains('talk'))requestAnimationFrame(arrive);return}
+      // already there (or already walking there): no new walk
+      const dist=x===null?0:Math.hypot(p.x-x,p.y-y),ms=still||x===null?0:Math.round(Math.min(1200,Math.max(450,dist*1.4)));
+      wk.style.setProperty('--walk',ms+'ms');wk.classList.remove('talk');if(ms)wk.classList.add('walking');
+      clearTimeout(tm);if(ms)tm=setTimeout(arrive,ms+400);else requestAnimationFrame(arrive);}
+    wk.style.transform=`translate(${p.x}px,${p.y}px)`;x=p.x;y=p.y;
+  }
+  // he talks only once the walk has really ended on screen (transitionend), with a timer as a fallback
+  function arrive(){clearTimeout(tm);wk.classList.remove('walking');place(true);wk.classList.add('talk')}
+  wk.addEventListener('transitionend',e=>{if(e.target===wk&&e.propertyName==='transform'&&wk.classList.contains('walking'))arrive()});
+  // stand on the target, but never leave the visible part of the window (he and his bubble stay in view)
+  function place(quick){
+    const p=spotFor($(STOPS[i].el)),st=body.scrollTop,ch=body.clientHeight,h=wk.offsetHeight,bh=bub.offsetHeight;
+    const y0=p.y;for(let n=0;n<2;n++){const bp=bubAt(p),lo=st+12-Math.min(0,bp.t),hi=st+ch-h-12-Math.max(0,bp.t+bh-h);
+      p.y=Math.max(lo,Math.min(hi,y0))}                                // twice: the bubble side can flip after the clamp
+    walkTo(p,quick);
+  }
+  // which stop is in view. Each stop starts when its part reaches 45% of the window. Parts near the bottom can never
+  // get that high, so their start points are pulled up: the last stop starts at the very bottom, and every stop keeps
+  // at least 140 px of scrolling before the next one, so none is skipped.
+  function current(){
+    const b=body.getBoundingClientRect(),st=body.scrollTop,ch=body.clientHeight,max=body.scrollHeight-ch;
+    const T=STOPS.map(s=>{const r=$(s.el).getBoundingClientRect();return Math.max(0,Math.min(max,r.top-b.top+st+(s.at||0)*r.height-ch*.45))});
+    for(let n=T.length-2;n>0;n--)T[n]=Math.min(T[n],T[n+1]-140);T[0]=0;
+    let k=0;T.forEach((t,n)=>{if(st>=t-1)k=n});return k;
+  }
+  function show(k){
+    i=k;const s=STOPS[i],el=$(s.el);say.textContent=s.t;hint.hidden=i!==0;
+    if(spot!==el){spot&&spot.classList.remove('cs-spot');spot=null;if(i>0){spot=el;el.classList.add('cs-spot')}}
+    s.go&&s.go();clearTimeout(endT);
+    requestAnimationFrame(()=>place(false));run();                    // after the demo changed the layout
+    if(i===STOPS.length-1)endT=setTimeout(()=>{if(d.open&&i===STOPS.length-1)mini(true)},6000); // done: music time
+  }
+  const prog=()=>{const m=body.scrollHeight-body.clientHeight;bar.style.transform=`scaleX(${m>0?Math.min(1,body.scrollTop/m):0})`};
+  const mini=on=>{d.classList.toggle('mini',on);clearTimeout(endT);if(on){spot&&spot.classList.remove('cs-spot');spot=null}else run()};
+  // every frame while the window is open and he is guiding: progress line, which stop, keep him in view.
+  // (A frame loop instead of scroll events: layout also changes without scrolling, e.g. the script output growing.)
+  let loop=0;
+  function tick(){loop=0;if(!d.open||d.classList.contains('mini'))return;prog();
+    if(i>=0){const k=current();if(k!==i)show(k);else if(wk.classList.contains('walking'))place(false);else place(true)}
+    loop=requestAnimationFrame(tick)}
+  const run=()=>{if(!loop)loop=requestAnimationFrame(tick)};
+  $('#cs-gx').addEventListener('click',()=>mini(true));
+  // a demo step can change a part's size after he was placed (the diagram switch): place him again when that happens
+  // idle music: 8 s with no scroll, wheel, key, click or touch in the window (mouse moves do not count)
+  let idleT;const wake=()=>{wk.classList.remove('idle');clearTimeout(idleT);
+    idleT=setTimeout(()=>{if(d.open&&!d.classList.contains('mini'))wk.classList.add('idle')},8000)};
+  ['scroll'].forEach(e=>body.addEventListener(e,wake,{passive:true}));
+  ['pointerdown','keydown','wheel','touchstart'].forEach(e=>d.addEventListener(e,wake,{passive:true}));
+  d.addEventListener('close',()=>{clearTimeout(idleT);wk.classList.remove('idle')});
+  // music bunny clicked: guide again from where the visitor is; from the end, back to the top
+  $('#cs-again').addEventListener('click',()=>{mini(false);x=y=null;spot=null;let k=current();
+    if(k===STOPS.length-1){body.scrollTo({top:0,behavior:still?'auto':'smooth'});k=0}show(k)});
+  document.querySelectorAll('[data-open="build"]').forEach(b=>b.addEventListener('click',()=>{mini(false);x=y=null;i=-1;body.scrollTop=0;prog();setTimeout(()=>show(0),350);wake()}));
+  addEventListener('resize',()=>{if(d.open&&!d.classList.contains('mini')&&i>=0){x=null;place(false)}});
+  d.addEventListener('close',()=>{spot&&spot.classList.remove('cs-spot');spot=null});
 })();
 </script>
 </body>
