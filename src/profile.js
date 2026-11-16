@@ -9,8 +9,10 @@ export const profile = {
   firstName: "Arvin",
   lastName: "Yapliong",
   middleInitial: "D.",
+  // Title split (Arvin, 16 Nov 2026): anything that names MSMA uses the contract title (role);
+  // his own identity lines (page titles, share text, hero) say "AI Engineer" (headline).
   role: "Junior AI Engineer",
-  headline: "Junior AI Engineer",
+  headline: "AI Engineer",
   org: "MSMA Solutions Department",
   city: "Cebu City",
   country: "Philippines",
@@ -26,7 +28,7 @@ export const profile = {
   company: "https://msma.ph",
   tagline: "Building solutions. Driving progress.",
   summary:
-    "Junior AI engineer in Cebu City. I build business software and n8n automations with Claude Code, and I read and test every change before it ships.",
+    "AI engineer in Cebu City. I build business software and n8n automations with Claude Code, and I read and test every change before it ships.",
   // Home page share preview only (Facebook, Messenger, search result). Written for shop owners; each claim is shown on the home page.
   homeSummary:
     "I build small workflows for shops in Cebu. Try the demo: a customer asks on Messenger, your Google Sheet answers, and orders are emailed to you.",

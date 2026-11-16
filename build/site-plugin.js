@@ -57,7 +57,7 @@ function jsonLd(siteUrl) {
     "@context": "https://schema.org",
     "@type": "Person",
     name: p.name,
-    jobTitle: p.headline,
+    jobTitle: p.role, // sits beside worksFor (MSMA), so it is the contract title
     email: `mailto:${p.email}`,
     telephone: p.phone,
     url: siteUrl,

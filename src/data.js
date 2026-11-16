@@ -27,7 +27,7 @@ export const SITE = {
   name: profile.name,
   short: `${profile.firstName} ${profile.lastName}`,
   initials: "AY",
-  role: "Junior AI engineer",
+  role: "AI engineer",
   location: `${profile.city}, ${profile.country}`,
   timeZone: "Philippine time, UTC+8",
   openTo: "Freelance builds, automation, collaboration",
