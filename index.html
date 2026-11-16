@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{DISPLAY_NAME}} | {{HEADLINE}} in {{CITY}}</title>
 <meta name="description" content="{{HOME_SUMMARY}}">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F5F0E8">
 <link rel="canonical" href="{{SITE_URL}}">
-<link rel="icon" type="image/svg+xml" href="/favicon-blade.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- Share preview (Facebook, Messenger, LinkedIn, Slack, X). URLs must be absolute. -->
 <meta property="og:type" content="profile">
@@ -18,14 +20,17 @@
 <meta property="og:image" content="{{SITE_URL}}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Light card with the blade logo and the name Arvin Dy, the headline See the work before you message me, Junior AI Engineer, Cebu City, and the address {{SITE_DISPLAY}}.">
+<meta property="og:image:alt" content="Sand card with the orange blade icon and the name Arvin Dy, the headline Built with a brain. Reviewed by me, an AI Engineer, then Websites, systems and apps, Cebu, and the address {{SITE_DISPLAY}}.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{{JSON_LD}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Manrope is served from this site and preloaded, so the headline does not re-wrap when the font arrives (phone layout shift was 0.13). -->
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try { const d = document.documentElement, th = localStorage.getItem('theme'); if (th) d.dataset.theme = th; } catch (e) {}</script>
 <style>
+@font-face{font-family:Manrope;src:url(/fonts/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{
   --orange:#FF5A1F; --char:#15181D; --slate:#232830; --white:#FFFFFF; --mist:#F4F4F2;
   --ink:#15181D; --ink-2:#4A4F57; --ink-3:#6B7079; --line:#E4E4DF; --line-2:#D5D5CF;
@@ -57,32 +62,12 @@ h3{font-size:19px;letter-spacing:-.01em;line-height:1.3}
 .mark{width:32px;height:32px;border-radius:8px;background:var(--char);display:grid;place-items:center}
 .mark i{width:12px;height:12px;border-radius:3px;background:var(--orange)}
 .nav ul{display:flex;gap:28px;list-style:none;padding:0;font-weight:500;font-size:15px}
-.nav ul a{text-decoration:none;color:var(--ink-2)}
+.nav ul a{display:inline-block;padding:4px 0;text-decoration:none;color:var(--ink-2)}
 @media (max-width:760px){.nav ul{display:none}}
 
 /* hero */
 .hero{padding:56px 0 48px}
 .who{display:flex;align-items:center;gap:14px;margin-bottom:32px}
-/* avatar: transparent bunny; click = dance like the hero video (bob to the beat, sway, notes), click again = stop */
-.buddy{position:relative;flex:none;width:52px;height:58px;padding:0;border:0;background:none;cursor:pointer;border-radius:12px;outline-offset:4px;-webkit-tap-highlight-color:transparent}
-.buddy-in{position:absolute;inset:0;display:block;transform-origin:50% 100%;transition:transform .2s ease}
-.buddy img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
-.buddy-shadow{position:absolute;left:18%;right:18%;bottom:-6px;height:6px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(3px)}
-.buddy .note{position:absolute;top:14px;font-size:14px;line-height:1;color:var(--orange);opacity:0;pointer-events:none}
-.buddy .n1{left:-8px}.buddy .n2{right:-10px}.buddy .n3{left:22px}
-.buddy:hover .buddy-in{transform:translateY(-2px)}
-.buddy.playing .buddy-in{animation:sway 1s ease-in-out infinite}
-.buddy.playing img{animation:bob .5s cubic-bezier(.3,0,.3,1) infinite alternate}
-.buddy.playing .buddy-shadow{animation:shad .5s cubic-bezier(.3,0,.3,1) infinite alternate}
-.buddy.playing .n1{animation:note 2s ease-out infinite}
-.buddy.playing .n2{animation:note 2s ease-out .7s infinite}
-.buddy.playing .n3{animation:note 2s ease-out 1.4s infinite}
-@keyframes float{50%{transform:translateY(-3px)}}
-@keyframes bob{from{transform:translateY(0) scale(1.03,.97)}to{transform:translateY(-5px) scale(.98,1.02)}}
-@keyframes shad{to{transform:scaleX(.8);opacity:.6}}
-@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-@keyframes note{0%{opacity:0;transform:translateY(0) rotate(-10deg)}20%{opacity:1}100%{opacity:0;transform:translateY(-26px) rotate(12deg)}}
-@media (prefers-reduced-motion:reduce){.buddy.playing .note{opacity:1}}
 .who small{display:block;color:var(--ink-2);font-size:14px}
 .hero h1{max-width:16ch}
 .hero .lede{margin-top:24px}
@@ -200,10 +185,10 @@ section{padding:112px 0}
 .how-left .eyebrow{height:30px;line-height:30px}
 .how-left h2{margin:24px 0 20px}
 .promises{margin-top:32px}
-/* Terminals: a light pane on the peach page (warm grey, Charcoal text), a dark pane in dark mode. No orange text. */
-:root{--tty:#F0EDE9;--tty-top:#E4E0DA;--tty-ring:rgba(21,24,29,.16);--tty-line:rgba(21,24,29,.11);--tty-ink:#15181D;--tty-2:#44464A;--tty-3:#5B5D61;--tty-rail:#B5B0A9;--tty-shade:rgba(120,50,20,.38);
-  /* the desktop they sit on: a wallpaper in our palette (peach, one orange glow, two flat facets) and a thin Charcoal panel */
-  --desk:#FFDCCD;--desk-img:radial-gradient(110% 90% at 100% 100%,rgba(255,90,31,.34),transparent 62%),linear-gradient(118deg,rgba(255,255,255,.36) 0 34%,transparent 34.15%),linear-gradient(242deg,rgba(255,90,31,.09) 0 22%,transparent 22.15%),linear-gradient(135deg,#FFE6DB,#FFD3C1);
+/* Terminals: a light pane on the sand page (warm grey, Charcoal text), a dark pane in dark mode. No orange text. */
+:root{--tty:#F0EDE9;--tty-top:#E4E0DA;--tty-ring:rgba(21,24,29,.16);--tty-line:rgba(21,24,29,.11);--tty-ink:#15181D;--tty-2:#44464A;--tty-3:#5B5D61;--tty-rail:#B5B0A9;--tty-shade:rgba(80,60,30,.38);
+  /* the desktop they sit on: a sand wallpaper with one flat facet, and a thin Charcoal panel */
+  --desk:#E6DCCB;--desk-img:linear-gradient(118deg,rgba(255,255,255,.32) 0 34%,transparent 34.15%),linear-gradient(135deg,#EAE2D5,#DDD3C2);
   --desk-bar:#15181D;--desk-ink:#F4F4F2;--desk-dot:rgba(244,244,242,.36);--desk-ring:rgba(21,24,29,.14)}
 html[data-theme=dark]{--tty:#1B1F25;--tty-top:#232830;--tty-ring:rgba(255,255,255,.10);--tty-line:rgba(255,255,255,.10);--tty-ink:#F4F4F2;--tty-2:#C5CAD1;--tty-3:#A9AEB6;--tty-rail:#4A515C;--tty-shade:rgba(0,0,0,.6);
   --desk:#20252C;--desk-img:radial-gradient(110% 90% at 100% 100%,rgba(255,90,31,.22),transparent 62%),linear-gradient(118deg,rgba(255,255,255,.035) 0 34%,transparent 34.15%),linear-gradient(242deg,rgba(0,0,0,.16) 0 22%,transparent 22.15%),linear-gradient(135deg,#2C323B,#15181D);
@@ -256,7 +241,7 @@ html[data-theme=dark]{--tty:#1B1F25;--tty-top:#232830;--tty-ring:rgba(255,255,25
 @keyframes type{from{width:0}}
 
 /* contact band: the day's list on a notepad. Cross a chore off (a pen stroke, a tally mark) and the pad answers honestly.
-   Light: a peach desk with a white pad. Dark: a slate desk under one soft lamp, with a lit slate pad. No logo mark in here. */
+   Light: a deeper sand desk with a white pad. Dark: a slate desk under one soft lamp, with a lit slate pad. No logo mark in here. */
 .cta{position:relative;overflow:hidden;background-color:var(--cta);background-image:var(--cta-lamp);color:var(--cta-ink);border-radius:28px;padding:56px 64px;box-shadow:inset 0 0 0 1px var(--cta-ring);
   display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:". chores" "head chores" "btns chores" ". chores";grid-template-rows:1fr auto auto 1fr;gap:0 64px}
 .cta-head{grid-area:head}
@@ -361,8 +346,6 @@ th{background:rgba(21,24,29,.03)}
 .pill.ok{border-color:rgba(91,212,154,.5);color:#7FE0B0}
 /* ===== round 4: cover-style top (charcoal + giant faint symbol, like the Facebook cover) ===== */
 .top{position:relative;overflow:hidden;background:var(--char);color:var(--d-ink);padding-bottom:168px}
-.bgfan .wm{position:absolute;right:-12%;top:-18%;width:min(760px,80vw);height:auto;aspect-ratio:1;pointer-events:none;user-select:none;color:var(--wm-c,#232830);transform-origin:50% 41.6%;animation:fan 60s linear infinite}
-@keyframes fan{to{transform:rotate(360deg)}} /* background fan: one slow turn a minute; off under reduced motion */
 .top .wrap{position:relative}
 /* sticky nav: clear over the dark top, charcoal glass once you scroll */
 html{scroll-padding-top:84px}
@@ -400,7 +383,7 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
 /* ===== colour options A/B/C (designed by the Fable helper, 11 Nov) ===== */
 /* =====================================================================================
    THEME OPTIONS for phase3-workbench.html  (paste AFTER the existing dark block)
-   Use: <html data-opt="a"> (A picked by Arvin, 11 Nov; B and C removed)  +  the existing data-theme="dark" toggle (logo click).
+   Use: <html data-opt="a"> (A picked by Arvin, 11 Nov; B and C removed; its light palette became Sand on 16 Nov)  +  the existing data-theme="dark" toggle (logo click).
    Brand hues only: Orange #FF5A1F, Charcoal #15181D, Deep Slate #232830, White, Mist #F4F4F2.
    Every other colour is a mix of those (recipe in the comment beside it).
 
@@ -416,29 +399,18 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
    ===================================================================================== */
 
 /* -------------------------------------------------------------------------------------
-   OPTION A — "Peach Paper": one barely-there peach sheet, hero included.
-   Orange is 5% of the page colour; the hero is the same sheet as the body (no band), so
-   the page reads like one calm macOS window. Charcoal is the ink, orange only marks things
-   (underline, dots, button). The contact card is a peach desk with a white notepad (light) or a slate desk with a lit pad (dark).
-   Suits: clients who read long, and anyone worried about "too orange". Safest for eyes.
+   OPTION A, light = "Sand" (B2c, picked by Arvin 16 Nov 2026; it replaced Peach Paper).
+   One sand sheet, hero included. Charcoal is the ink, orange only marks things (underline, dots, button),
+   teal means reviewed / OK. The hero reel is a dark screen on that sheet. Dark mode is unchanged.
 
-   LIGHT  text / background                                   ratio
-   ink   #15181D on page  #FFF7F4 (hero, body, footer, nav)   16.83
-   ink   #15181D on card  #FFFFFF                             17.79
-   ink   #15181D on panel #FFFBFA (white 78% over bench)      17.31
-   ink   #15181D on bench #FFEDE6                             15.68
-   ink   #15181D on sunk  #FFF0EB (chat bubble, receipt, tag) 16.03
-   ink   #15181D on hit   #FFE8E0 (highlighted table row)     15.14
-   ink-2 #44464A on page 8.94 | card 9.46 | panel 9.20 | bench 8.33 | sunk 8.52
-   ink-3 #5B5D61 on page 6.24 | card 6.60 | panel 6.42 | bench 5.81 | sunk 5.94
-   Contact card: ink on desk #FFE1D7 14.41 | ink-2 on desk 7.66 | ink on pad #FFFFFF 17.79 | ink-2 9.46 | ink-3 (crossed off) 6.60
-   Charcoal on Orange button 5.71 | checkbox ring #85878B on pad 3.60 | Orange pen marks on pad 3.12 (shape only)
-   Orange button as a SHAPE on the desk 2.52 (FLAG under 3: the label carries it at 5.71)
-   hero accent word: Charcoal text (16.83) + Orange underline (shape only)
-   line  #E3DCDA on page 1.28 (FLAG, just under 1.3; the old #E4E4DF on white was the same) | on card 1.35
-   line-2 #C7C1C0 on page 1.68 | on card 1.78
-   Orange as a SHAPE on page 2.95 (FLAG under 3: decoration only, never text; focus ring too)
-   surfaces: bench vs page 1.07, card vs page 1.06 (separated by the border + shadow, not by fill)
+   LIGHT  text / background (WCAG ratios, computed 16 Nov 2026)
+   ink   #15181D on page #F5F0E8 15.68 | on card #FFFFFF 17.79 | on contact desk #EAE2D5 13.84
+   ink-2 #44464A on page 8.34 | on sunk/bench #EFE8DC 7.77 | on contact desk 7.36
+   ink-3 #5B5D61 on page 5.82 | on sunk/bench 5.42 | on card 6.60
+   teal  #0F5E57 on page 6.71 | on card 7.61
+   Charcoal on Orange button 5.71 | white on the reel's buttons #2E343D 12.54
+   Orange as a SHAPE on page 2.75 (FLAG under 3: decoration only, never text)
+   line  #E6DDCE on page 1.19 (FLAG under 1.3: cards are separated by fill and shadow) | line-2 #CDC3B2 on page 1.54
 
    DARK   white on Charcoal 17.79 | on Slate card 14.81 | on panel #22272F 15.01
    ink-2 #C5CAD1 on Charcoal 10.80 | Slate 8.99      ink-3 #A9AEB6 on Charcoal 7.98 | Slate 6.64
@@ -448,20 +420,20 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
    checkbox ring #8A929E on pad 3.99 | Orange pen marks on pad 4.02
    ------------------------------------------------------------------------------------- */
 html[data-opt=a]{
-  --page:#FFF7F4;                 /* Orange 5% + White */
-  --white:#FFFFFF; --mist:#FFF0EB;/* Orange 9% + White */
+  --page:#F5F0E8;                 /* Sand (B2c, 16 Nov): the same sheet as the reel */
+  --white:#FFFFFF; --mist:#EFE8DC;/* soft sand: the reel's bubble tone */
   --ink:#15181D; --ink-2:#44464A; --ink-3:#5B5D61;   /* Charcoal 100 / 80 / 70% + White */
-  --line:#E3DCDA; --line-2:#C7C1C0;                  /* Charcoal 12 / 24% over the page */
-  --sunk:#FFF0EB; --hit:#FFE8E0;                     /* Orange 9% / 14% + White */
-  --bench:#FFEDE6; --dot:rgba(21,24,29,.08);         /* Orange 11% + White */
+  --line:#E6DDCE; --line-2:#CDC3B2;                  /* sand lines, as in the reel */
+  --sunk:#EFE8DC; --hit:#FFE8E0;                     /* soft sand; the hit row keeps Orange 14% + White (orange = action) */
+  --bench:#EFE8DC; --dot:rgba(21,24,29,.08);
+  --ok:#0F5E57;                                      /* teal = reviewed / OK */
   --panel:rgba(255,255,255,.78); --panel-edge:rgba(255,255,255,.9); --shade:rgba(21,24,29,.16);
   --hero:var(--page); --hero-ink:#15181D; --hero-ink-2:#44464A; --hero-o:#15181D; --hero-u:#FF5A1F;
-  --wm:1; --wm-f:none; --wm-c:#FFE6DC;              /* Orange 14% + White: tone-on-tone on the peach page */
-  --bar:rgba(255,247,244,.86); --bar-edge:rgba(21,24,29,.08);
-  /* contact card: a peach desk (Orange 18% + White) with a white pad; Charcoal ink everywhere, orange only as pen marks and the button */
-  --cta:#FFE1D7; --cta-lamp:none; --cta-ring:rgba(21,24,29,.06); --cta-ink:#15181D; --cta-ink-2:#44464A; --cta-edge:rgba(21,24,29,.42); --cta-btn:#FF5A1F; --cta-btn-ink:#15181D;
-  --pad:#FFFFFF; --pad-ink:#15181D; --pad-ink-2:#44464A; --pad-ink-3:#5B5D61; --pad-rule:#E9E3E0; --pad-box:#85878B;
-  --pad-under:#FFF1EB; --pad-under-ring:0 0 0 1px rgba(120,50,20,.07); --pad-shadow:0 1px 2px rgba(120,50,20,.10),0 24px 44px -24px rgba(120,50,20,.45);
+  --bar:rgba(245,240,232,.86); --bar-edge:rgba(21,24,29,.08);
+  /* contact card: a deeper sand desk with a white pad; Charcoal ink everywhere, orange only as pen marks and the button */
+  --cta:#EAE2D5; --cta-lamp:none; --cta-ring:rgba(21,24,29,.06); --cta-ink:#15181D; --cta-ink-2:#44464A; --cta-edge:rgba(21,24,29,.42); --cta-btn:#FF5A1F; --cta-btn-ink:#15181D;
+  --pad:#FFFFFF; --pad-ink:#15181D; --pad-ink-2:#44464A; --pad-ink-3:#5B5D61; --pad-rule:#E9E2D6; --pad-box:#85878B;
+  --pad-under:#F5F0E8; --pad-under-ring:0 0 0 1px rgba(80,60,30,.07); --pad-shadow:0 1px 2px rgba(80,60,30,.10),0 24px 44px -24px rgba(80,60,30,.45);
   --foot:transparent; --foot-ink:#44464A;
 }
 html[data-opt=a][data-theme=dark]{
@@ -471,7 +443,7 @@ html[data-opt=a][data-theme=dark]{
   --bench:#1F242B; --dot:rgba(255,255,255,.05);      /* Charcoal/Slate midpoint */
   --panel:rgba(35,40,48,.82); --panel-edge:rgba(255,255,255,.08); --shade:rgba(0,0,0,.55);
   --hero:#15181D; --hero-ink:#FFFFFF; --hero-ink-2:#C5CAD1; --hero-o:#FF5A1F; --hero-u:transparent;
-  --wm:1; --wm-f:none; --wm-c:#232830;              /* Deep Slate on Charcoal */
+  --ok:#1F8A5B;
   --bar:rgba(21,24,29,.92); --bar-edge:rgba(255,255,255,.08);
   /* contact card: a Deep Slate desk under one soft lamp (a single white glow above the pad), the pad one step lighter */
   --cta:#232830; --cta-lamp:radial-gradient(64% 86% at 74% -8%,rgba(255,255,255,.10),transparent 72%); --cta-ring:rgba(255,255,255,.06); --cta-ink:#FFFFFF; --cta-ink-2:#C5CAD1; --cta-edge:#5B6470;
@@ -487,15 +459,14 @@ html[data-opt=a][data-theme=dark]{
 html[data-opt] body{background:var(--page)}
 /* hero + nav */
 html[data-opt] .top{background:transparent;color:var(--hero-ink)}
-html[data-opt] .bgfan .wm{opacity:var(--wm);filter:var(--wm-f)}
 html[data-opt] .top .lede,html[data-opt] .top .who small{color:var(--hero-ink-2)}
 html[data-opt] .top h1 .o{color:var(--hero-o);text-decoration:underline var(--hero-u);text-decoration-thickness:.07em;text-underline-offset:.14em}
 html[data-opt] header.bar{color:var(--hero-ink)}
 html[data-opt] header.bar.solid{background:var(--bar);box-shadow:0 1px 0 var(--bar-edge)}
 html[data-opt] header.bar .nav ul a{color:var(--hero-ink-2)}
 html[data-opt] header.bar .nav ul a:hover{color:var(--hero-ink)}
-/* light hero (light mode only): the white logo would vanish, so show the dark one */
-html[data-opt=a]:not([data-theme=dark]) header.bar .logo{content:url(/brand/yapliong-symbol-dark.svg)}
+/* header icon: orange tile, white blades and hub (16 Nov); the same file in light and dark */
+html[data-opt] header.bar .logo{border-radius:7px}
 /* demo area */
 html[data-opt] .bench{background:radial-gradient(var(--dot) 1px,transparent 1.2px) 0 0/16px 16px,var(--bench);border-color:var(--line);box-shadow:0 1px 2px var(--dot),0 24px 64px -24px var(--shade)}
 html[data-opt] .panel{background:var(--panel);border-color:var(--panel-edge);box-shadow:0 0 0 1px var(--dot),0 8px 24px -12px var(--shade)}
@@ -579,19 +550,6 @@ html[data-opt=a][data-theme=dark]{--cb-bg:rgba(46,52,61,.78);--cb-edge:rgba(255,
    the centre and round symbolic window buttons on the right, a tab bar under it, cards inside.
    No dot board: the window is one flat sheet.
    ===================================================================================== */
-.bgfan{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-/* size --s comes from the viewport only (no fixed px), so it is the same picture on a phone, a 2560 px screen and at any
-   browser zoom: 56% of the width on wide screens (never taller than the window), about 115% of the width on phones. */
-.bgfan .wm-p{--s:min(max(56vw,60vh),115vw,105vh);position:absolute;right:calc(var(--s) * -.21);top:calc(var(--s) * -.18);width:var(--s);aspect-ratio:1;pointer-events:none;user-select:none;will-change:transform}
-@media (max-aspect-ratio:4/5){.bgfan .wm-p{right:calc(var(--s) * -.36);top:calc(var(--s) * -.06)}} /* portrait: phones, upright tablets */
-.bgfan .wm-s{width:100%;height:100%;animation:wm-s 17s cubic-bezier(.37,0,.63,1) infinite alternate}
-.bgfan .wm-b{width:100%;height:100%;transform-origin:50% 41.6%;animation:wm-b 9s cubic-bezier(.37,0,.63,1) infinite alternate}
-.bgfan .wm-r{width:100%;height:100%;transform-origin:50% 41.6%;will-change:transform}
-.bgfan .wm-p .wm{position:static;display:block;width:100%;height:100%;will-change:transform;animation:fan 120s linear infinite}
-.bgfan .wm-p.live .wm{animation:none}           /* the engine script turns .wm-r instead */
-.bgfan .wm-p.off *{animation-play-state:paused} /* hero off screen or tab hidden */
-@keyframes wm-s{from{transform:translate3d(-5%,0,0)}to{transform:translate3d(5%,0,0)}}
-@keyframes wm-b{from{transform:translate3d(0,-2.5%,0) scale(.97)}to{transform:translate3d(0,2.5%,0) scale(1.045)}}
 
 /* one flat window */
 html[data-opt=a]{--ctl:rgba(21,24,29,.09);--card-ring:0 0 0 1px rgba(21,24,29,.07),0 1px 3px rgba(21,24,29,.08)}
@@ -640,6 +598,59 @@ html[data-opt] .eng .panel{background:rgba(255,255,255,.06);box-shadow:0 0 0 1px
 .cbs>.desk-bar{margin:0 -12px 2px}
 .cbs:has(.cb-pop:not([hidden])){min-height:534px} /* open: fixed height, the terminal takes the slack; closed: the frame fits the bar + terminal */
 @media (max-width:600px){.cbs,.cbs:has(.cb-pop:not([hidden])){min-height:0}.cbs{padding:0 8px 8px}.cbs>.desk-bar{margin:0 -8px}}
+
+/* =====================================================================================
+   SITE FINAL (16 Nov 2026): sand page, the dark reel in the hero (it took the big blade's place),
+   and the Phase 4 order: headline -> demos -> offers -> proof -> how I work -> contact.
+   ===================================================================================== */
+.top{padding-bottom:0;overflow:visible}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,31vw,400px);gap:40px 72px;align-items:center;padding:56px 0 8px}
+.hero h1{max-width:none;font-size:clamp(38px,5vw,66px)}
+.hero h1 .l{display:block}.hero h1 .o{white-space:nowrap}
+.hero .lede{margin-top:24px;max-width:38ch}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.who .me{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;display:block;box-shadow:0 0 0 1px var(--line-2)}
+.who strong{display:block;line-height:1.3}
+/* the reel card: a dark screen sitting on the sand page (Arvin, 16 Nov: the reel must not look like the website). Silent loop; sound only after a click. */
+.reel{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#15181D;box-shadow:0 1px 2px rgba(40,30,15,.2),0 30px 60px -28px rgba(40,30,15,.7)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.reel-ctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+.reel-ctl button{pointer-events:auto;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#2E343D;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.10);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.reel-ctl button:focus-visible{outline-offset:3px}
+.reel-ctl svg{width:11px;height:11px;flex:none}
+#reelPause{width:36px;padding:0;justify-content:center}
+#reelPause .play,#reelPause[aria-pressed=true] .pause{display:none}#reelPause[aria-pressed=true] .play{display:block}
+.reel.full .reel-ctl,.reel.noreel .reel-ctl{display:none}
+@media (prefers-reduced-motion:reduce){#reelPause{display:none}}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:40px}.reel{width:min(100%,400px)}}
+html[data-theme=dark] .reel{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 30px 60px -30px rgba(0,0,0,.8)}
+/* sections */
+.demos{padding:88px 0 0}.offers,.work{padding:104px 0 0}
+.sec-head{max-width:720px;margin-bottom:40px}
+.sec-head h2{margin-top:12px;text-wrap:balance}
+.sec-head .lede{margin-top:16px}
+/* offers: three plain cards, smallest first, then the terms */
+.offer-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.offer-grid li{background:var(--white);border-radius:16px;box-shadow:var(--card-ring);padding:24px}
+.offer-grid .n{font:400 12.5px/1.4 var(--mono);color:var(--ink-3)}
+.offer-grid h3{margin:12px 0 8px}
+.offer-grid p{font-size:15px;line-height:1.55;color:var(--ink-2)}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.terms p{font-size:15px;line-height:1.55;color:var(--ink-2)}
+.terms b{display:block;color:var(--ink);margin-bottom:4px}
+@media (max-width:860px){.offer-grid,.terms{grid-template-columns:minmax(0,1fr)}}
+/* proof: a status list (from the round 5 mock-up) */
+.wlist{list-style:none;padding:0;margin-top:12px;border-top:1px solid var(--line)}
+.wgroup{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-top:40px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sec-head+.wgroup{margin-top:0}
+.wgroup span{font:400 12.5px/1.4 var(--mono);color:var(--ink-3);letter-spacing:0}
+.wlist li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line)}
+.wlist .y{font:400 12.5px/1.4 var(--mono);color:var(--ink-3)}
+.wlist b{font-weight:700}
+.wlist li p{margin-top:2px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.wlist .tech{display:block;margin-top:6px;font:400 12px/1.4 var(--mono);color:var(--ink-3)}
+.wlist a{display:inline-block;padding:2px 0;font-size:14px;font-weight:600;text-underline-offset:3px;white-space:nowrap}
+@media (max-width:600px){.wlist li{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
 </head>
 <body>
@@ -672,22 +683,32 @@ try { if (sessionStorage.getItem('splash')) { sessionStorage.removeItem('splash'
 </script>
 
 <header class="bar" id="bar"><div class="wrap">
-  <nav class="nav" aria-label="Main"><a class="brand" id="home" href="{{SITE_URL}}" aria-label="Arvin Dy, home. Also switches light and dark mode"><span class="logo-wrap"><img class="logo" src="/brand/yapliong-symbol-white.svg" alt="" width="32" height="32"></span>Arvin Dy</a>
-    <ul><li><a href="#bench">Demos</a></li><li><a href="#how">How I work</a></li><li><a href="#tools">Tools</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  <nav class="nav" aria-label="Main"><a class="brand" id="home" href="{{SITE_URL}}" aria-label="Arvin Dy, home. Also switches light and dark mode"><span class="logo-wrap"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"></span>Arvin Dy</a>
+    <ul><li><a href="#demos">Demos</a></li><li><a href="#offers">Offers</a></li><li><a href="#work">Work</a></li><li><a href="#how">How I work</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 </div></header>
-<button class="motion" id="motion" type="button" aria-pressed="false" aria-label="Pause background motion"><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8Z" fill="currentColor"/></svg></button>
-<div class="bgfan" aria-hidden="true"><div class="wm-p"><div class="wm-s"><div class="wm-b"><div class="wm-r"><svg class="wm" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g id="blade" transform="translate(102.4,114.7) scale(8.1920)"><path d="M39.86 12.52C37.537 11.635 35.182 10.846 32.79 10.17C27.268 8.61 21.45 7.736 15.72 7.49C14.547 7.44 13.374 7.43 12.2 7.43C11.016 7.43 9.832 7.462 8.65 7.52C8.578 7.524 7.301 7.593 7.23 7.61C6.627 7.753 6.022 7.911 5.45 8.15C3.143 9.115 1.282 11 0.33 13.31C-2.246 19.558 2.398 26.438 9.15 26.42C9.77 26.418 10.388 26.331 11 26.23C11.18 26.2 11.339 26.095 11.51 26.03C12.02 25.835 12.534 25.649 13.05 25.47C14.61 24.93 16.189 24.434 17.79 24.03C24.33 22.38 30.829 21.796 37.56 22.26L39.86 12.52Z" fill="currentColor"/><path d="M77.13 41.95C78.19 41.11 79.211 40.229 80.22 39.33C86.386 33.835 91.715 27.146 95.73 19.93C96.304 18.898 96.858 17.855 97.39 16.8C97.497 16.587 97.642 16.389 97.71 16.16C97.887 15.564 98.041 14.957 98.12 14.34C98.976 7.636 92.732 2.203 86.21 3.97C84.399 4.461 82.772 5.486 81.54 6.9C80.634 7.941 80.177 8.827 79.69 10.11C79.625 10.28 79.638 10.47 79.61 10.65C79.582 10.83 79.55 11.01 79.52 11.19C79.37 12.091 79.192 12.987 79 13.88C78.378 16.775 77.514 19.633 76.46 22.4C74.756 26.873 72.523 31.131 69.85 35.1L77.13 41.95Z" fill="currentColor"/><path d="M33.01 59.52C33.427 61.845 33.866 64.166 34.39 66.47C36.275 74.763 38.854 82.895 42.14 90.74C42.66 91.981 43.199 93.213 43.75 94.44C43.77 94.485 44.397 95.875 44.42 95.91C44.76 96.427 45.12 96.936 45.54 97.39C47.245 99.231 49.643 100.335 52.15 100.43C55.315 100.549 58.338 99.082 60.2 96.52C61.67 94.497 62.292 91.922 61.9 89.45C61.682 88.075 61.29 87.174 60.61 85.97C60.495 85.766 60.318 85.603 60.17 85.42C59.725 84.87 59.284 84.319 58.85 83.76C57.394 81.885 55.974 79.977 54.63 78.02C53.956 77.038 53.285 76.055 52.63 75.06C50.915 72.455 49.312 69.772 47.79 67.05C45.897 63.664 44.195 60.18 42.59 56.65L33.01 59.52Z" fill="currentColor"/><path d="M35.66 26.79L38.93 30.81C37.753 32.739 39.989 29.258 35.96 33.17C33.875 35.195 32.204 39.518 32.34 42.4C32.38 43.248 32.867 44.013 33.13 44.82L38.24 43.99C39.327 45.999 37.384 42.207 38.79 47.74C39.505 50.552 42.419 54.168 44.98 55.49C45.734 55.879 46.64 55.843 47.47 56.02L49.31 51.18C51.588 51.246 47.334 51.028 52.83 52.58C55.628 53.37 60.209 52.644 62.64 51.09C63.352 50.635 63.773 49.837 64.34 49.21L61.07 45.19C62.247 43.261 60.011 46.742 64.04 42.83C66.125 40.805 67.796 36.482 67.66 33.6C67.62 32.752 67.133 31.987 66.87 31.18L61.76 32.01C60.673 30.001 62.616 33.793 61.21 28.26C60.495 25.448 57.581 21.832 55.02 20.51C54.266 20.121 53.36 20.157 52.53 19.98L50.69 24.82C48.412 24.754 52.666 24.972 47.17 23.42C44.372 22.63 39.791 23.356 37.36 24.91C36.648 25.365 36.227 26.163 35.66 26.79Z M43.40 38 a6.6 6.6 0 1 0 13.2 0 a6.6 6.6 0 1 0 -13.2 0 Z" fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></g></svg></div></div></div></div></div>
+<button class="motion" id="motion" type="button" aria-pressed="false" aria-label="Pause motion"><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8Z" fill="currentColor"/></svg></button>
 <div class="top">
 <div class="wrap">
 
   <header class="hero">
-    <div class="who"><button class="buddy" id="buddy" type="button" aria-pressed="false" aria-label="Play my bunny&#39;s dance"><span class="buddy-in"><img src="/images/bunny-avatar.webp" width="218" height="240" alt="" draggable="false"></span><span class="buddy-shadow" aria-hidden="true"></span><span class="note n1" aria-hidden="true">♪</span><span class="note n2" aria-hidden="true">♫</span><span class="note n3" aria-hidden="true">♪</span></button><div><strong>Arvin Dy</strong><small>Developer · Cebu, Philippines</small></div></div>
-    <h1>See the work <span class="o">before</span> you message me.</h1>
-    <p class="lede">Tap a customer message below. Watch what the owner sees, then what the system does behind it. Fake shop, real workflow.</p>
+    <div>
+      <div class="who"><img class="me" src="/images/arvin-portrait-224.webp" width="56" height="56" alt="Photo of Arvin Dy"><div><strong>Arvin Dy</strong><small>AI Engineer · Cebu</small></div></div>
+      <h1><span class="l">Built with a brain.</span> <span class="l">Reviewed by me,</span> <span class="o">an AI Engineer.</span></h1>
+      <p class="lede">Websites, systems and apps. I check every line before it ships.</p>
+      <div class="hero-btns"><a class="btn btn-main" href="#contact">Message me</a><a class="btn btn-ghost" href="#demos">See the work</a></div>
+    </div>
+    <!-- The reel: an 8 s silent loop that starts on its poster frame. Sample brand, sample data. Reduced motion: the poster only. -->
+    <div class="reel" id="reel">
+      <video id="reelV" poster="/hero/reel-poster.webp" data-loop="reel-loop.mp4" data-full="reel-full.mp4" width="720" height="900" muted loop playsinline preload="none" disablepictureinpicture aria-label="My showreel. Silent loop: a sample real estate website, its viewing schedule and a phone chat, built from the same pieces."></video>
+      <div class="reel-ctl"><button type="button" id="reelFull"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13.4 8Z" fill="currentColor"/></svg>Watch the 30 s reel, with sound</button><button type="button" id="reelPause" aria-pressed="false" aria-label="Pause the loop"><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13.4 8Z" fill="currentColor"/></svg></button></div>
+    </div>
   </header>
 
 </div></div>
-<div class="wrap pull">
+<!-- ================= DEMOS ================= -->
+<section id="demos" class="demos"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Demo</p><h2>See the work before you message me.</h2>
+    <p class="lede">Tap a customer message below. Watch what the owner sees, then what the system does behind it. Fake shop, real workflow.</p></div>
   <!-- ================= WORKBENCH ================= -->
   <div class="bench" id="bench">
     <div class="bench-top">
@@ -797,7 +818,42 @@ try { if (sessionStorage.getItem('splash')) { sessionStorage.removeItem('splash'
       <p class="status" id="status" aria-live="polite">Ready.</p>
     </div>
   </div>
-</div>
+</div></section>
+
+<!-- ================= OFFERS (draft copy from roadmap/sideline.md; no prices until Arvin has local quotes) ================= -->
+<section id="offers" class="offers"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Offers</p><h2>Three ways to start, smallest first.</h2></div>
+  <ol class="offer-grid">
+    <li><span class="n">01</span><h3>Sanity check</h3><p>A 45-minute call and a one-page plan: what to automate, what to leave manual, and what it costs to run.</p></li>
+    <li><span class="n">02</span><h3>One workflow, one week</h3><p>One workflow built end to end on tools you already use, like Messenger, Google Sheets and forms. You get a handover document and a short video.</p></li>
+    <li><span class="n">03</span><h3>Keep it running</h3><p>I watch it, fix what breaks, make one small change a month and send you a short report.</p></li>
+  </ol>
+  <div class="terms">
+    <p><b>How we agree</b>A written quote first: scope, price, timeline and what is not included. Paid by milestone, never everything upfront. Your domain, accounts and data stay yours.</p>
+    <p><b>What I don't take</b>Payroll, attendance, leave or HR records. Medical details. Anything that keeps your accounts locked to me.</p>
+  </div>
+</div></section>
+
+<!-- ================= PROOF: status list (round 5 mock-up text; MSMA line uses the wording already on the about page) ================= -->
+<section id="work" class="work"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Proof</p><h2>What I've built so far.</h2><p class="lede">Most of it is recent. Each line says what state it is in.</p></div>
+  <h3 class="wgroup">My own projects<span>Built on my own time</span></h3>
+  <ol class="wlist">
+    <li><span class="y">2026</span><div><b>Messenger inquiry desk</b><p>Replies to price questions on a Facebook Page, using prices kept in a Google Sheet. Built and tested; a week of real use comes next.</p><span class="tech">n8n · Google Sheets</span></div><a href="#demos">Try it above</a></li>
+    <li><span class="y">2026</span><div><b>Claude Bar</b><p>A thin bar at the top of my Windows screen that counts my Claude Code tokens and finds commands I've saved. I use it daily.</p><span class="tech">PowerShell</span></div><a href="#tools">See it below</a></li>
+    <li><span class="y">2026</span><div><b>This portfolio</b><p>The site you're on. Every change is drafted with Claude Code and read by me before it goes live.</p><span class="tech">Vite · GitHub Pages</span></div><a href="https://github.com/adymsma-works/arvindy" rel="noopener">See the code</a></li>
+  </ol>
+  <h3 class="wgroup">At MSMA<span>Junior AI Engineer · since September 2026</span></h3>
+  <ol class="wlist">
+    <li><span class="y">2026</span><div><b>An in-house product</b><p>Building and testing features for a product that has not launched yet.</p><span class="tech">In development</span></div><span></span></li>
+  </ol>
+  <h3 class="wgroup">School and internships<span>2024 – 2025</span></h3>
+  <ol class="wlist">
+    <li><span class="y">2025</span><div><b>Bail bonds and records system</b><p>Internship project that replaced manual encoding of records.</p></div><span></span></li>
+    <li><span class="y">2024</span><div><b>POS system rollout</b><p>Internship. I tested the system and wrote its training guides.</p></div><span></span></li>
+    <li><span class="y">2024</span><div><b>BinBetter</b><p>Capstone project with my classmates. I was one of the programmers.</p></div><span></span></li>
+  </ol>
+</div></section>
 
 <!-- ================= MY OWN TOOLS: CLAUDE BAR (recreation, sample numbers) ================= -->
 <section id="tools" class="tools"><div class="wrap tools2">
@@ -1094,12 +1150,6 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting && !run) { start('pr
   addEventListener('scroll', solid, { passive: true }); solid();
 })();
 
-// bunny: click plays the dance for one loop of the hero video (10 s); click again stops it
-(() => {
-  const b = document.getElementById('buddy'); let t;
-  const set = on => { b.classList.toggle('playing', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? "Stop my bunny's dance" : "Play my bunny's dance"); clearTimeout(t); if (on) t = setTimeout(() => set(false), 10000); };
-  b.addEventListener('click', () => set(!b.classList.contains('playing')));
-})();
 </script>
 <script>
 // Claude Bar recreation: usage dropdown, command search with suggestions, Windows | Ubuntu switch, a terminal the copied command lands in.
@@ -1191,76 +1241,44 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting && !run) { start('pr
 })();
 </script>
 <script>
-// Hero blade: an engine. It always idles; a moving mouse or finger (or scrolling) spins it up, then it coasts back down.
-// It follows the mouse or the finger anywhere and stays behind the whole page while scrolling (fixed layer, .bgfan).
-// Every distance is a share of the viewport, so it behaves the same on a 320 px phone, a 2560 px screen and at any browser zoom.
-// One requestAnimationFrame loop, transform only; stops when the tab is hidden. All listeners are passive: touch never blocks scrolling.
-// Reduced motion: nothing runs, the blade is still.
-(() => {
-  const p = document.querySelector('.bgfan .wm-p'), r = p && p.querySelector('.wm-r');
-  if (!p || !r || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  p.classList.add('live'); // JS owns the rotation now (the CSS turn is only the no-script fallback)
-  const IDLE = 9, MAX = 150;                       // degrees per second
-  const PULL = .7, REACH = .66;                    // follow: share of the gap to the pointer; max travel as a share of the longer viewport side
-  const REV_MOVE = 220, REV_SCROLL = 170;          // spin-up, deg/s, for a pointer move of one viewport side / a scroll of one viewport height
-  let ang = 0, om = IDLE, boost = 0, tx = 0, ty = 0, px = 0, py = 0, lastY = scrollY, lx = null, ly = 0;
-  let last = 0, raf = 0, side = 1, vh = 1, reach = 1, size = 1, hx = 0, hy = 0;
-  const measure = () => {                          // on load, resize, rotate and browser zoom (zoom fires resize)
-    side = Math.max(innerWidth, innerHeight); vh = innerHeight; reach = REACH * side;
-    size = p.offsetWidth; hx = p.offsetLeft + size / 2; hy = p.offsetTop + size * .416; // home: the blade's hub
-    if (lx !== null) aim(lx, ly);
-  };
-  const ease = (dt, tau) => 1 - Math.exp(-dt / tau);
-  const frame = t => {
-    const dt = Math.min(.05, Math.max(0, (t - last) / 1000)); last = t;
-    boost *= Math.exp(-dt / 1.5);                  // coast down slowly, like a flywheel
-    om += (IDLE + boost - om) * ease(dt, .25);     // spin up quickly
-    ang = (ang + om * dt) % 360;
-    px += (tx - px) * ease(dt, .55); py += (ty - py) * ease(dt, .55); // heavy, smooth follow
-    const tilt = Math.max(-1, Math.min(1, (tx - px) / (reach * .13)));
-    r.style.transform = 'rotate(' + ang.toFixed(2) + 'deg)';
-    p.style.transform = 'perspective(' + (size * 1.6).toFixed(0) + 'px) translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) rotateY(' + (tilt * 8).toFixed(2) + 'deg)';
-    raf = requestAnimationFrame(frame);
-  };
-  const sync = () => {
-    const on = !document.hidden && !document.documentElement.classList.contains('still');
-    p.classList.toggle('off', !on);
-    if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
-    else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
-  };
-  const rev = d => { boost = Math.min(MAX, boost + d); };
-  const clamp = v => Math.max(-reach, Math.min(reach, v));
-  const aim = (x, y) => { tx = clamp((x - hx) * PULL); ty = clamp((y - hy) * PULL); };
-  // Follow: the hub drifts toward the mouse or finger (PULL of the gap, at most `reach`), then glides home when it leaves.
-  const point = (x, y) => {
-    if (!raf) return;
-    if (lx !== null) rev(Math.hypot(x - lx, y - ly) / side * REV_MOVE);
-    lx = x; ly = y; aim(x, y);
-  };
-  const home = () => { tx = ty = 0; lx = null; };
-  const opt = { passive: true };
-  addEventListener('pointermove', e => { if (e.pointerType !== 'touch') point(e.clientX, e.clientY); }, opt); // mouse, pen
-  document.documentElement.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') home(); }); // mouse left the window
-  // Touch: touch events keep coming while the page scrolls (pointer events are cancelled then), so the blade stays with the finger.
-  const finger = e => { const t = e.touches[0]; if (t) point(t.clientX, t.clientY); };
-  addEventListener('touchstart', e => { lx = null; finger(e); }, opt);
-  addEventListener('touchmove', finger, opt);
-  addEventListener('touchend', e => { if (!e.touches.length) home(); }, opt);
-  addEventListener('touchcancel', home, opt);
-  addEventListener('scroll', () => { rev(Math.abs(scrollY - lastY) / vh * REV_SCROLL); lastY = scrollY; }, opt);
-  addEventListener('resize', measure, opt);
-  document.addEventListener('visibilitychange', sync);
-  addEventListener('motionchange', sync);
-  measure(); sync();
-})();
-// Pause button: one place to stop all motion (blade loop + CSS animations). Remembered across visits and theme reloads.
+// Pause button: one place to stop all motion (the hero reel + CSS animations). Remembered across visits and theme reloads.
 (() => {
   const b = document.getElementById('motion'), d = document.documentElement; if (!b) return;
   const set = still => { d.classList.toggle('still', still); b.setAttribute('aria-pressed', String(still));
-    b.setAttribute('aria-label', still ? 'Play background motion' : 'Pause background motion'); dispatchEvent(new Event('motionchange')); };
+    b.setAttribute('aria-label', still ? 'Play motion' : 'Pause motion'); dispatchEvent(new Event('motionchange')); };
   let saved = false; try { saved = localStorage.getItem('still') === '1'; } catch (e) {}
   set(saved);
   b.addEventListener('click', () => { const still = !d.classList.contains('still'); set(still); try { localStorage.setItem('still', still ? '1' : '0'); } catch (e) {} });
+})();
+
+// Hero reel. The loop is silent and starts on its poster frame, so image -> video has no jump. It plays only while it is on
+// screen, the tab is visible, motion is allowed (OS setting + the page's pause button) and the visitor has not paused it.
+// "Watch the 30 s reel" swaps in the full cut with sound and the browser's own controls; when it ends the loop comes back.
+// If the video files are missing or cannot play, the poster stays and the buttons go away.
+(() => {
+  const box = document.getElementById('reel'), v = document.getElementById('reelV'); if (!box || !v) return;
+  const full = document.getElementById('reelFull'), pp = document.getElementById('reelPause');
+  const dir = v.poster.slice(0, v.poster.lastIndexOf('/') + 1), LOOP = dir + v.dataset.loop, FULL = dir + v.dataset.full;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let mode = 'loop', paused = false, seen = true;
+  const allowed = () => !reduce.matches && !document.documentElement.classList.contains('still') && !paused && seen && !document.hidden;
+  const label = () => { const off = v.paused; pp.setAttribute('aria-pressed', String(off)); pp.setAttribute('aria-label', off ? 'Play the loop' : 'Pause the loop'); };
+  const sync = () => {
+    if (mode !== 'loop') return;
+    if (!allowed()) { v.pause(); label(); return; }
+    if (!v.getAttribute('src')) v.src = LOOP;
+    const p = v.play(); if (p) p.then(label, label);
+  };
+  const toLoop = () => { mode = 'loop'; box.classList.remove('full'); v.controls = false; v.muted = true; v.loop = true; v.src = LOOP; sync(); };
+  full.addEventListener('click', () => { mode = 'full'; box.classList.add('full'); v.loop = false; v.muted = false; v.controls = true; v.src = FULL; const p = v.play(); if (p) p.catch(() => {}); v.focus(); });
+  pp.addEventListener('click', () => { paused = !v.paused; sync(); });
+  v.addEventListener('ended', () => { if (mode === 'full') toLoop(); });
+  v.addEventListener('error', () => { if (mode === 'full') { toLoop(); full.hidden = true; } else { v.removeAttribute('src'); box.classList.add('noreel'); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; sync(); }, { threshold: .25 }).observe(box);
+  document.addEventListener('visibilitychange', sync);
+  addEventListener('motionchange', sync);
+  reduce.addEventListener('change', sync);
+  label(); sync();
 })();
 
 // Desktop panel clock: the visitor's own time, text only (no seconds, so nothing ticks).
