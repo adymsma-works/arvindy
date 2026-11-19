@@ -29,6 +29,8 @@
 <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try { const d = document.documentElement, th = localStorage.getItem('theme'); if (th) d.dataset.theme = th; } catch (e) {}</script>
+<!-- the live 3D Rotor in the hero (a module: it runs after the page is parsed) -->
+<script type="module" src="/src/hero/hero.js"></script>
 <style>
 @font-face{font-family:Manrope;src:url(/fonts/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{
@@ -380,14 +382,14 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
 /* -------------------------------------------------------------------------------------
    OPTION A, light = "Sand" (B2c, picked by Arvin 16 Nov 2026; it replaced Peach Paper).
    One sand sheet, hero included. Charcoal is the ink, orange only marks things (underline, dots, button),
-   teal means reviewed / OK. The hero reel is a dark screen on that sheet. Dark mode is unchanged.
+   teal means reviewed / OK. The hero is a charcoal stage on that sheet (B1, 19 Nov). Dark mode is unchanged.
 
    LIGHT  text / background (WCAG ratios, computed 16 Nov 2026)
    ink   #15181D on page #F5F0E8 15.68 | on card #FFFFFF 17.79 | on contact desk #EAE2D5 13.84
    ink-2 #44464A on page 8.34 | on sunk/bench #EFE8DC 7.77 | on contact desk 7.36
    ink-3 #5B5D61 on page 5.82 | on sunk/bench 5.42 | on card 6.60
    teal  #0F5E57 on page 6.71 | on card 7.61
-   Charcoal on Orange button 5.71 | white on the reel's buttons #2E343D 12.54
+   Charcoal on Orange button 5.71
    Orange as a SHAPE on page 2.75 (FLAG under 3: decoration only, never text)
    line  #E6DDCE on page 1.19 (FLAG under 1.3: cards are separated by fill and shadow) | line-2 #CDC3B2 on page 1.54
 
@@ -579,30 +581,49 @@ html[data-opt] .eng .panel{background:rgba(255,255,255,.06);box-shadow:0 0 0 1px
 @media (max-width:600px){.cbs,.cbs:has(.cb-pop:not([hidden])){min-height:0}.cbs{padding:0 8px 8px}.cbs>.desk-bar{margin:0 -8px}}
 
 /* =====================================================================================
-   SITE FINAL (16 Nov 2026): sand page, the dark reel in the hero (it took the big blade's place),
+   SITE FINAL (16 Nov 2026): sand page, a charcoal hero stage with the live 3D Rotor (B1, 19 Nov; it replaced the reel card),
    and the Phase 4 order: headline -> demos -> offers -> proof -> how I work -> contact.
    ===================================================================================== */
 .top{padding-bottom:0;overflow:visible}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,31vw,400px);gap:40px 72px;align-items:center;padding:56px 0 8px}
 .hero h1{max-width:none;font-size:clamp(38px,5vw,66px)}
 .hero h1 .l{display:block}.hero h1 .o{white-space:nowrap}
 .hero .lede{margin-top:24px;max-width:38ch}
 .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .who .me{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;display:block;box-shadow:0 0 0 1px var(--line-2)}
 .who strong{display:block;line-height:1.3}
-/* the reel card: a dark screen sitting on the sand page (Arvin, 16 Nov: the reel must not look like the website). Silent loop; sound only after a click. */
-.reel{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#15181D;box-shadow:0 1px 2px rgba(40,30,15,.2),0 30px 60px -28px rgba(40,30,15,.7)}
-.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.reel-ctl{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
-.reel-ctl button{pointer-events:auto;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#2E343D;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.10);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
-.reel-ctl button:focus-visible{outline-offset:3px}
-.reel-ctl svg{width:11px;height:11px;flex:none}
-#reelPause{width:36px;padding:0;justify-content:center}
-#reelPause .play,#reelPause[aria-pressed=true] .pause{display:none}#reelPause[aria-pressed=true] .play{display:block}
-.reel.full .reel-ctl,.reel.noreel .reel-ctl{display:none}
-@media (prefers-reduced-motion:reduce){#reelPause{display:none}}
-@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:40px}.reel{width:min(100%,400px)}}
-html[data-theme=dark] .reel{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 30px 60px -30px rgba(0,0,0,.8)}
+/* the stage (B1, 19 Nov 2026): the live 3D Rotor (src/hero/hero.js) on charcoal, in both themes, filling the first screen.
+   Photo line at the top; showreel buttons, headline and buttons at the bottom; the Rotor in the space around them.
+   Port of the approved mockup (portfolio-design docs/mockups/hero-rotor-live.html) onto the site's tokens. */
+html[data-opt] .top{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;isolation:isolate;background:var(--char);
+  --hero-ink:var(--d-ink);--hero-ink-2:#C5CAD1;--hero-o:var(--orange);--hero-u:transparent}
+html[data-opt] .top[data-state=play]{--hero-ink-2:#E7E3DC} /* the full Rotor is brighter than the dots: lighter grey text */
+.top>.wrap{flex:1;display:flex;flex-direction:column;width:100%}
+.hero{flex:1;display:flex;flex-direction:column;padding:40px 0 clamp(40px,7svh,72px)}
+.hero>div{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+/* decoration only (aria-hidden, nothing to click): pointer-events:none, or axe takes the full-screen canvas for an open modal */
+.top .art{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;pointer-events:none}
+/* bottom fade, so the headline stays readable over the art */
+.top::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(21,24,29,0) 55%,rgba(21,24,29,.88))}
+@media (orientation:portrait){.top::after{background:linear-gradient(rgba(21,24,29,0) 50%,rgba(21,24,29,.88))}}
+.top[data-state=play] h1,.top[data-state=play] .lede{text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.top .who .me{box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+html[data-opt] .top .btn-ghost{border-color:var(--d-line);background:rgba(21,24,29,.7);color:var(--d-ink);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* "Watch showreel" / "Close" and the pause button. The script shows them after its first frame; the space is kept, so nothing jumps. */
+.hero-reel{display:flex;gap:10px;margin:auto 0 clamp(24px,4svh,40px)}
+.hero-reel[hidden]{visibility:hidden}
+.hero-reel button{height:46px;border-radius:999px;border:1px solid var(--d-line);background:rgba(21,24,29,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--d-ink);font-size:15px;font-weight:600;transition:border-color .2s var(--ease)}
+.hero-reel button:hover{border-color:#5B6470}
+#heroPlay{display:inline-flex;align-items:center;gap:12px;padding:0 20px 0 5px}
+#heroPlay i{width:36px;height:36px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+#heroPlay i::before{content:"";width:11px;height:13px;margin-left:3px;background:var(--char);clip-path:polygon(0 0,100% 50%,0 100%)}
+.top[data-state=play] #heroPlay i::before{width:12px;height:12px;margin:0;clip-path:polygon(15% 0,50% 35%,85% 0,100% 15%,65% 50%,100% 85%,85% 100%,50% 65%,15% 100%,0 85%,35% 50%,0 15%)}
+#heroPause{width:46px;display:grid;place-items:center;padding:0;color:var(--hero-ink-2)}
+#heroPause i{width:12px;height:14px;background:linear-gradient(90deg,currentColor 0 4px,transparent 4px 8px,currentColor 8px)}
+#heroPause[aria-pressed=true] i{margin-left:3px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+html.still #heroPause{display:none} /* the site's pause button already stops the Rotor */
+@media (prefers-reduced-motion:reduce){#heroPause{display:none}}
+/* header over the stage: white text, clear at the top, charcoal glass once scrolled (the script sets .on-stage); below the stage, as before */
+html[data-opt] header.bar.on-stage{--hero-ink:var(--d-ink);--hero-ink-2:#C5CAD1;--bar:rgba(21,24,29,.92);--bar-edge:rgba(255,255,255,.08)}
 /* sections */
 .demos{padding:88px 0 0}.offers,.work{padding:104px 0 0}
 .sec-head{max-width:720px;margin-bottom:40px}
@@ -782,7 +803,7 @@ dialog.cs::backdrop{background:rgba(21,24,29,.5);-webkit-backdrop-filter:blur(3p
 .bmenu .bmenu-x:hover,.bmenu .bmenu-x:focus-visible{background:rgba(255,255,255,.12);color:#fff}
 .bmenu-x svg{width:14px;height:14px}
 .cta-pick:has(.bchat)::before{transform:rotate(1deg)}   /* the chat card is tall: the sheet under it leans less */
-/* phone: the menu opens in the page flow (it pushes the headline down), so it never sits on top of the hero buttons or the reel */
+/* phone: the menu opens in the page flow, so it never sits on top of the hero buttons */
 @media (max-width:600px){.who{flex-wrap:wrap}.bmenu{position:relative;top:0;flex-basis:100%;width:auto;margin-top:-2px}}
 /* photo, name, bunny: one row, one height (56 px), centred on the same line */
 .who .buddy{width:50px;height:56px;margin-left:8px;align-self:center}
@@ -892,12 +913,13 @@ try { if (sessionStorage.getItem('splash')) { sessionStorage.removeItem('splash'
   requestAnimationFrame(() => requestAnimationFrame(() => { s.classList.remove('instant'); setTimeout(() => splashOut(s), 80); })); } } catch (e) {}
 </script>
 
-<header class="bar" id="bar"><div class="wrap">
+<header class="bar on-stage" id="bar"><div class="wrap">
   <nav class="nav" aria-label="Main"><a class="brand" id="home" href="{{SITE_URL}}" aria-label="Arvin Dy, home. Also switches light and dark mode"><span class="logo-wrap"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"></span>Arvin Dy</a>
     <ul><li><a href="#demos">Demos</a></li><li><a href="#offers">Offers</a></li><li><a href="#work">Work</a></li><li><a href="#how">How I work</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 </div></header>
 <button class="motion" id="motion" type="button" aria-pressed="false" aria-label="Pause motion"><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8Z" fill="currentColor"/></svg></button>
 <div class="top">
+<canvas class="art" id="heroArt" aria-hidden="true"></canvas>
 <div class="wrap">
 
   <header class="hero">
@@ -910,14 +932,11 @@ try { if (sessionStorage.getItem('splash')) { sessionStorage.removeItem('splash'
         <button type="button" data-do="dance"><b>Play your music</b><small>Eyes closed, headphones on</small></button>
         <button type="button" class="bmenu-x" data-do="close" aria-label="Close the bunny's menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       </div></div>
+      <!-- The live Rotor behind this text (src/hero/hero.js): dots at rest, the full Rotor after "Watch showreel". No video, no sound. -->
+      <div class="hero-reel" id="heroReel" hidden><button id="heroPlay" type="button"><i aria-hidden="true"></i><span id="heroPlayLbl">Watch showreel</span></button><button id="heroPause" type="button" aria-pressed="false" aria-label="Pause animation"><i aria-hidden="true"></i></button></div>
       <h1><span class="l">Built with a brain.</span> <span class="l">Reviewed by me,</span> <span class="o">an AI Engineer.</span></h1>
       <p class="lede">Websites, systems and apps. I check every line before it ships.</p>
       <div class="hero-btns"><a class="btn btn-main" href="#contact">Message me</a><a class="btn btn-ghost" href="#demos">See the work</a></div>
-    </div>
-    <!-- The reel: an 8 s silent loop that starts on its poster frame. Sample brand, sample data. Reduced motion: the poster only. -->
-    <div class="reel" id="reel">
-      <video id="reelV" poster="/hero/reel-poster.webp" data-loop="reel-loop.mp4" data-full="reel-full.mp4" width="720" height="900" muted loop playsinline preload="none" disablepictureinpicture aria-label="My showreel. Silent loop: a sample real estate website, its viewing schedule and a phone chat, built from the same pieces."></video>
-      <div class="reel-ctl"><button type="button" id="reelFull"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13.4 8Z" fill="currentColor"/></svg>Watch the 30 s reel, with sound</button><button type="button" id="reelPause" aria-pressed="false" aria-label="Pause the loop"><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8L13.4 8Z" fill="currentColor"/></svg></button></div>
     </div>
   </header>
 
@@ -1470,8 +1489,11 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting && !run) { start('pr
       catch (err) { document.documentElement.dataset.theme = next; scrollTo(0, 0); splashOut(s); } // storage blocked: same feel, no reload
     }, 560);
   });
-  const bar = document.getElementById('bar'), solid = () => bar.classList.toggle('solid', scrollY > 8);
-  addEventListener('scroll', solid, { passive: true }); solid();
+  // header: .solid once scrolled; .on-stage while it sits over the charcoal hero (white text there, in both themes)
+  const bar = document.getElementById('bar'), stage = document.querySelector('.top');
+  const solid = () => { const over = !!stage && stage.getBoundingClientRect().bottom > bar.offsetHeight / 2;
+    bar.classList.toggle('solid', scrollY > 8); bar.classList.toggle('on-stage', over); };
+  addEventListener('scroll', solid, { passive: true }); addEventListener('resize', solid); solid();
 })();
 
 </script>
@@ -1565,7 +1587,7 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting && !run) { start('pr
 })();
 </script>
 <script>
-// Pause button: one place to stop all motion (the hero reel + CSS animations). Remembered across visits and theme reloads.
+// Pause button: one place to stop all motion (the hero Rotor + CSS animations). Remembered across visits and theme reloads.
 (() => {
   const b = document.getElementById('motion'), d = document.documentElement; if (!b) return;
   const set = still => { d.classList.toggle('still', still); b.setAttribute('aria-pressed', String(still));
@@ -1573,36 +1595,6 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting && !run) { start('pr
   let saved = false; try { saved = localStorage.getItem('still') === '1'; } catch (e) {}
   set(saved);
   b.addEventListener('click', () => { const still = !d.classList.contains('still'); set(still); try { localStorage.setItem('still', still ? '1' : '0'); } catch (e) {} });
-})();
-
-// Hero reel. The loop is silent and starts on its poster frame, so image -> video has no jump. It plays only while it is on
-// screen, the tab is visible, motion is allowed (OS setting + the page's pause button) and the visitor has not paused it.
-// "Watch the 30 s reel" swaps in the full cut with sound and the browser's own controls; when it ends the loop comes back.
-// If the video files are missing or cannot play, the poster stays and the buttons go away.
-(() => {
-  const box = document.getElementById('reel'), v = document.getElementById('reelV'); if (!box || !v) return;
-  const full = document.getElementById('reelFull'), pp = document.getElementById('reelPause');
-  const dir = v.poster.slice(0, v.poster.lastIndexOf('/') + 1), LOOP = dir + v.dataset.loop, FULL = dir + v.dataset.full;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let mode = 'loop', paused = false, seen = true;
-  const allowed = () => !reduce.matches && !document.documentElement.classList.contains('still') && !paused && seen && !document.hidden;
-  const label = () => { const off = v.paused; pp.setAttribute('aria-pressed', String(off)); pp.setAttribute('aria-label', off ? 'Play the loop' : 'Pause the loop'); };
-  const sync = () => {
-    if (mode !== 'loop') return;
-    if (!allowed()) { v.pause(); label(); return; }
-    if (!v.getAttribute('src')) v.src = LOOP;
-    const p = v.play(); if (p) p.then(label, label);
-  };
-  const toLoop = () => { mode = 'loop'; box.classList.remove('full'); v.controls = false; v.muted = true; v.loop = true; v.src = LOOP; sync(); };
-  full.addEventListener('click', () => { mode = 'full'; box.classList.add('full'); v.loop = false; v.muted = false; v.controls = true; v.src = FULL; const p = v.play(); if (p) p.catch(() => {}); v.focus(); });
-  pp.addEventListener('click', () => { paused = !v.paused; sync(); });
-  v.addEventListener('ended', () => { if (mode === 'full') toLoop(); });
-  v.addEventListener('error', () => { if (mode === 'full') { toLoop(); full.hidden = true; } else { v.removeAttribute('src'); box.classList.add('noreel'); } });
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; sync(); }, { threshold: .25 }).observe(box);
-  document.addEventListener('visibilitychange', sync);
-  addEventListener('motionchange', sync);
-  reduce.addEventListener('change', sync);
-  label(); sync();
 })();
 
 // Desktop panel clock: the visitor's own time, text only (no seconds, so nothing ticks).
