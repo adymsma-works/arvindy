@@ -34,11 +34,6 @@ for (const f of [
   if (!existsSync(join(dist, f))) fail(`missing dist/${f}`);
 }
 
-// 1a. The hero reel videos are kept out of git until Arvin says so (16 Nov 2026). Without them the home page still
-//     works (the poster stays, the buttons hide), so this is a loud warning, not a failure.
-const missingReel = ["hero/reel-loop.mp4", "hero/reel-full.mp4"].filter((f) => !existsSync(join(dist, f)));
-if (missingReel.length) console.warn(`\n! Hero reel video missing from dist: ${missingReel.join(", ")}. The home page will show the still poster only.\n`);
-
 // 2. No leftover merge-conflict markers or unreplaced {{TOKENS}} in text output.
 for (const f of files.filter((f) => [".html", ".css", ".js", ".vcf", ".xml", ".txt"].includes(extname(f)))) {
   const text = readFileSync(f, "utf8");
