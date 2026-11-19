@@ -323,10 +323,13 @@ html[data-theme=dark]{--tty:#1B1F25;--tty-top:#232830;--tty-ring:rgba(255,255,25
    Re-scan after a wording change. */
 @media (max-width:600px){.cta{border-radius:20px}.cta .stage{clip-path:inset(0 round 20px)}.cta .cam{padding:32px 18px 34px}.cta .box{min-height:calc(741px - 71.75cqw);padding:18px 16px 20px}.cta .stamp{left:18px}}
 footer{padding:40px 0;font-size:14px;color:var(--ink-2)}
-/* footer: the yapliong logo (Rotor icon + wordmark in full ink, clear space = the icon's height) and the links on one row; the copyright line under a hairline */
-.foot{display:flex;flex-wrap:wrap;gap:28px 24px;justify-content:space-between;align-items:center}
-.foot-logo{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}.foot-logo img{display:block;width:28px;height:28px}
-.foot-copy{flex-basis:100%;margin:0;padding-top:20px;border-top:1px solid var(--line)}.foot nav{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 -6px}.foot nav a{display:inline-block;padding:4px 6px;min-height:24px;text-underline-offset:3px}
+/* footer (Arvin's pick, 19 Nov 2026: the round-5 line): the links on top; under a hairline, the yapliong icon (Rotor, 20px, as drawn,
+   the only logo here) with "Made in Cebu..." on the left and the copyright on the right; the two wrap onto two rows on phones, and below
+   about 410px the line breaks between its two sentences (each sentence is one piece; the second is 240px wide, 242px of room at 320) */
+.foot{display:flex;flex-wrap:wrap;gap:20px 24px;align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 -6px}.foot nav a{display:inline-block;padding:4px 6px;min-height:24px;text-underline-offset:3px}
+.foot-copy{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin:0;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px}
+.foot-made{display:inline-flex;align-items:center;gap:10px}.foot-made img{display:block;flex:none;width:20px;height:20px}.foot-made>span>span{display:inline-block}
 .draft{background:#FFF8E6;border-bottom:1px solid #F0E2B8;font-size:13px;padding:8px 0;color:#5C4A12}
 
 .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg button{white-space:nowrap}
@@ -1290,8 +1293,8 @@ try { if (sessionStorage.getItem('splash')) { sessionStorage.removeItem('splash'
   </div>
   <div class="hud" aria-hidden="true"><i class="grain"></i><p class="stamp"><span></span><span></span></p></div>
 </div></div>
-<footer><div class="wrap foot"><span class="foot-logo"><img src="/favicon.svg" alt="" width="28" height="28">yapliong</span><nav aria-label="More"><a href="{{SITE_URL}}about/">About</a><a href="{{SITE_URL}}resume/">Resume</a><a href="{{SITE_URL}}uses/">Uses</a><a href="{{SITE_URL}}contact/">Contact</a></nav>
-  <p class="foot-copy">© 2026 Arvin Dy · Open for sideline projects (outside HR and payroll)</p></div></footer>
+<footer><div class="wrap foot"><nav aria-label="More"><a href="{{SITE_URL}}about/">About</a><a href="{{SITE_URL}}resume/">Resume</a><a href="{{SITE_URL}}uses/">Uses</a><a href="{{SITE_URL}}contact/">Contact</a></nav>
+  <p class="foot-copy"><span class="foot-made"><img src="/favicon.svg" alt="yapliong" width="20" height="20"><span><span>Made in Cebu.</span> <span>Powered by Claude Code and my brain.</span></span></span><span>© 2026 Arvin D. Yapliong</span></p></div></footer>
 <!-- ================= BUILD WINDOW (pageant). Copy by Claude from Arvin's account + his real HOST.bat / ENCODER.bat / RETURN-ROUTER.bat.
      Terminal = the scripts' own messages; network, laptop, address, share and file names changed. No passwords exist in the scripts. ================= -->
 <dialog class="cs" id="build" aria-labelledby="cs-h">
