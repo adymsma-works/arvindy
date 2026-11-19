@@ -175,7 +175,8 @@ function start(cv) {
   function resize() {
     const w = cv.clientWidth, h = cv.clientHeight;
     if (!w || !h) return;
-    dpr = Math.min(devicePixelRatio || 1, 3);
+    // 3x phone screens draw at 2x: side by side the two look the same, and frames went up 1.3-2x in tests
+    dpr = Math.min(devicePixelRatio || 1, 2);
     if (w * h * dpr * dpr > 5e6) dpr = Math.sqrt(5e6 / (w * h)); // very large screens: cap the pixels drawn
     W = cv.width = layer.width = Math.round(w * dpr); H = cv.height = layer.height = Math.round(h * dpr);
     step = Math.round(DOT * dpr);
