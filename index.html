@@ -242,22 +242,86 @@ html[data-theme=dark]{--tty:#1B1F25;--tty-top:#232830;--tty-ring:rgba(255,255,25
 .tty.arm.go .cmd{width:14ch;animation:type .65s steps(14) both}
 @keyframes type{from{width:0}}
 
-/* contact band: the bunny asks three questions on the pad; the taps build the first message. Nothing is stored or sent from this page.
-   Light: a deeper sand desk with a white pad. Dark: a slate desk under one soft lamp, with a lit slate pad. No logo mark in here. */
-.cta{position:relative;overflow:hidden;background-color:var(--cta);background-image:var(--cta-lamp);color:var(--cta-ink);border-radius:28px;padding:56px 64px;box-shadow:inset 0 0 0 1px var(--cta-ring);
-  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:". chores" "head chores" "btns chores" ". chores";grid-template-rows:1fr auto auto 1fr;gap:0 64px}
+/* contact card = a game screen (Arvin's pick, 19 Nov 2026: the stills board's game cut, Lock-on lines, strong color split).
+   Dark in both themes. The bunny asks three questions in the game box; the taps build the first message. Nothing is stored or
+   sent from this page. The cut plays once, when the card is well in view (script at the end of the page). These rules are the
+   settled frame: all that shows with reduced motion, after the pause button, or without scripting. No logo mark in here. */
+.cta{--d2:#C5CAD1;--d3:#A9AEB6;position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;border-radius:28px;background:var(--char);color:#fff}
+.cta::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}
+.cta .stage{position:relative;perspective:120cqw;clip-path:inset(0 round 28px);background-color:var(--char);
+  background-image:radial-gradient(circle,rgba(255,255,255,.07) 0 1.3px,transparent 1.7px);background-size:26px 26px}
+/* the floor sits in a flat wrapper so only its own perspective applies (with the stage's too, phones blew the near dots up into smudges) */
+.cta .floorwrap{position:absolute;inset:0;pointer-events:none}
+.cta .floor{position:absolute;left:-40%;right:-40%;top:52%;height:90%;transform-origin:50% 0;transform:perspective(480px) rotateX(62deg);opacity:.3;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,.34) 0 1.8px,transparent 2.3px);background-size:30px 30px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%);mask-image:linear-gradient(to bottom,transparent,#000 30%)}
+.cta .cam{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:". chores" "head chores" "btns chores" ". chores";
+  grid-template-rows:1fr auto auto 1fr;gap:0 64px;padding:56px 64px}
 .cta-head{grid-area:head}
 .cta-head h2{max-width:13ch}
-.cta-head p{color:var(--cta-ink-2);margin-top:14px;max-width:38ch}
-.cta-fine{flex-basis:100%;margin-top:2px;font-size:13px;color:var(--cta-ink-2)}
+.cta-head p{color:var(--d2);margin-top:14px;max-width:38ch}
 .cta-btns{grid-area:btns;display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.cta .btn-main{background:var(--cta-btn);color:var(--cta-btn-ink)}
-.cta .btn-dline{border:1px solid var(--cta-edge);color:var(--cta-ink)}
-/* the pad: one straight sheet (text stays sharp) on a second sheet that sits a little crooked under it */
-.cta-pick{grid-area:chores;position:relative;min-width:0}
-.cta-pick::before{content:"";position:absolute;inset:0;border-radius:14px;background:var(--pad-under);box-shadow:var(--pad-under-ring);transform:rotate(2.2deg)}
-.pad{position:relative;border-radius:14px;background:var(--pad);color:var(--pad-ink);padding:26px 28px 24px;box-shadow:var(--pad-shadow)}
-@media (max-width:860px){.cta{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "chores" "btns";grid-template-rows:none;gap:28px}.cta-btns{margin-top:0}.cta-head h2{max-width:none}}
+.cta .btn-dline{border:1px solid rgba(255,255,255,.42);color:#fff}
+.cta-fine{flex-basis:100%;margin-top:2px;font-size:13px;color:var(--d3)}
+/* the game box: the bunny naps on its top edge (the cut wakes him); one line at a time; answers are numbered chips (keys 1-9 work) */
+.cta-pick{grid-area:chores;position:relative;min-width:0;--bw:clamp(76px,9cqw,104px);--bl:clamp(16px,2.6cqw,30px);padding-top:calc(var(--bw)*.9)}
+.cta .boxwrap{position:relative}
+.cta .bun{position:absolute;left:var(--bl);top:calc(var(--bw)*-.9);width:var(--bw);height:auto;z-index:0}
+.cta .bun.asleep{opacity:0}
+.cta .bun.awake.hop{animation:bun-hop .55s cubic-bezier(.3,0,.3,1)}
+@keyframes bun-hop{30%{translate:0 -16%}55%{translate:0 0}75%{translate:0 -4%}}
+.cta .zz{position:absolute;left:calc(var(--bl) + var(--bw)*.98);top:calc(var(--bw)*-.71);font-size:calc(var(--bw)*.29);font-weight:800;line-height:1;letter-spacing:.2em;color:var(--d2);opacity:0}
+.cta .box{position:relative;z-index:1;display:flex;flex-direction:column;min-height:400px;padding:22px 24px 24px;border-radius:20px;background:var(--slate);
+  box-shadow:0 0 0 1px rgba(255,255,255,.09),0 32px 64px rgba(0,0,0,.45)}
+.cta .btop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.cta .tag{padding:6px 10px;border-radius:999px;background:var(--orange);color:var(--char);font-size:13px;font-weight:800;line-height:1}
+.cta .btop small{font-size:13px;color:var(--d3)}
+.cta .pips{display:inline-flex;gap:4px;margin-left:auto}
+.cta .pips i{width:20px;height:5px;border-radius:9px;background:rgba(255,255,255,.36)}
+.cta .pips i.on,.cta .pips i.done{background:var(--orange)}
+.cta .got{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:14px;font-size:13px;font-weight:700;color:var(--d3)}
+.cta .got[hidden]{display:none}
+.cta .chat-reset{margin-left:auto;min-height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:transparent;color:var(--d2);font-size:13px;font-weight:600;white-space:nowrap}
+.cta .chat-reset:hover{border-color:rgba(255,255,255,.42);color:#fff}
+.cta .say{position:relative;min-height:3.1em;margin:16px 0 20px;font-size:16px;line-height:1.55}
+.cta .say strong{font-weight:800}
+.cta .dots{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:4px;height:1.55em}
+.cta .dots i{width:6px;height:6px;border-radius:50%;background:var(--d3);animation:dots 1s ease-in-out infinite}
+.cta .dots i:nth-child(2){animation-delay:.15s}.cta .dots i:nth-child(3){animation-delay:.3s}
+@keyframes dots{50%{transform:translateY(-3px);opacity:.5}}
+/* typing pause: the next step is already laid out under the dots, hidden, so nothing moves when the words show (chat script).
+   Not ".typing": the demo chat at the top styles that class page-wide. */
+.cta .say .next,.cta .box.cta-typing .ans,.cta .box.cta-typing .mnote{visibility:hidden}
+.cta .ans{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.cta .ans:empty{display:none}
+.cta .opt{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 14px 0 8px;border:0;border-radius:999px;background:rgba(255,255,255,.06);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:15px;font-weight:600;line-height:1.2;text-align:left;
+  transition:background-color .15s,box-shadow .15s,opacity .15s,transform .15s var(--ease)}
+.cta .opt kbd{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.12);color:var(--d2);
+  font-family:inherit;font-size:12px;font-weight:700;line-height:1}
+.cta .opt:hover,.cta .opt:focus-visible,.cta .opt[aria-pressed=true]{background:rgba(255,90,31,.14);box-shadow:inset 0 0 0 1.5px var(--orange),0 0 24px rgba(255,90,31,.28);transform:scale(1.04)}
+.cta .opt:hover kbd,.cta .opt:focus-visible kbd,.cta .opt[aria-pressed=true] kbd{background:var(--orange);color:var(--char)}
+.cta .ans.wait .opt:not([aria-pressed=true]){opacity:.4}
+.cta .mnote{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.cta .mnote-to{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--d3)}
+.cta .bubble{margin:10px 0 0 auto;max-width:94%;padding:12px 15px;border-radius:18px 18px 4px 18px;background:var(--orange);color:var(--char);font-size:15px;line-height:1.5}
+/* the cut's layers: letterbox bars and the Lock-on canvas inside the split; the grain and the typed line on top, always sharp */
+.cta .fx{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.cta .bars i{position:absolute;left:0;right:0;z-index:5;height:clamp(64px,13.6%,96px);background:#000}
+.cta .bars i:first-child{top:0;transform-origin:50% 0;transform:translateY(-100%)}
+.cta .bars i:last-child{bottom:0;transform-origin:50% 100%;transform:translateY(100%)}
+.cta .hud{position:absolute;inset:0;pointer-events:none}
+.cta .grain{position:absolute;inset:0;opacity:0;background:var(--grain) 0 0/128px 128px;mix-blend-mode:overlay}
+.cta .stamp{position:absolute;left:64px;bottom:0;height:clamp(64px,13.6%,96px);display:flex;flex-direction:column;justify-content:center;transform:translateY(100%);
+  color:var(--d2);font-size:12px;font-weight:700;line-height:1.55;letter-spacing:.16em;text-transform:uppercase;white-space:pre}
+.cta .stamp span{display:block;min-height:1.55em}
+.cta .stamp span+span{color:#fff;font-size:15px;font-weight:800;letter-spacing:.12em}
+.cta .stamp .cur::after{content:"";display:inline-block;width:.55em;height:1em;margin-left:.2em;vertical-align:-.12em;background:var(--orange)}
+@media (max-width:860px){.cta .cam{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "chores" "btns";grid-template-rows:none;gap:28px}.cta-btns{margin-top:0}.cta-head h2{max-width:none}}
+/* phones: the box is as tall as the tallest of the three question steps at that width, plus 10px (scanned every 2px from 320 to 600 on
+   19 Nov 2026: 507px at 320, 465 at 390-418, 337 at 506-596), so it keeps its height through the questions and grows once, for the draft.
+   Re-scan after a wording change. */
+@media (max-width:600px){.cta{border-radius:20px}.cta .stage{clip-path:inset(0 round 20px)}.cta .cam{padding:32px 18px 34px}.cta .box{min-height:calc(741px - 71.75cqw);padding:18px 16px 20px}.cta .stamp{left:18px}}
 footer{padding:40px 0;font-size:14px;color:var(--ink-2)}
 /* footer: the yapliong logo (Rotor icon + wordmark in full ink, clear space = the icon's height) and the links on one row; the copyright line under a hairline */
 .foot{display:flex;flex-wrap:wrap;gap:28px 24px;justify-content:space-between;align-items:center}
@@ -266,7 +330,7 @@ footer{padding:40px 0;font-size:14px;color:var(--ink-2)}
 .draft{background:#FFF8E6;border-bottom:1px solid #F0E2B8;font-size:13px;padding:8px 0;color:#5C4A12}
 
 .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg button{white-space:nowrap}
-@media (max-width:600px){.cta{padding:32px 18px 34px;border-radius:20px}.pad{padding:22px 18px 20px}.cta-pick::before{transform:rotate(1.6deg)}.bench{padding:8px}}
+@media (max-width:600px){.bench{padding:8px}}
 /* ===== round 3: macOS glass ===== */
 .logo{width:32px;height:32px;position:relative;display:block;transition:transform .3s ease}
 /* home logo: hover turns it a little; click = orange splash (cover-photo style), then a real reload */
@@ -400,8 +464,8 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
    ink-2 #C5CAD1 on Charcoal 10.80 | Slate 8.99      ink-3 #A9AEB6 on Charcoal 7.98 | Slate 6.64
    Orange on Charcoal 5.71 (text OK)   line #2E343D on Charcoal 1.42   line-2 #3A414C on Slate 1.44
    chat bubble: white on #2E343D 12.54 (same in B and C dark)
-   Contact card: white on desk #232830 14.81 | #C5CAD1 on desk 8.99 | white on pad #2E343D 12.54 | #C5CAD1 7.61 | #A9AEB6 (crossed off) 5.62
-   checkbox ring #8A929E on pad 3.99 | Orange pen marks on pad 4.02
+   Contact card (a dark game screen in both themes): white on Charcoal 17.79 | #C5CAD1 10.80 | #A9AEB6 7.98; game box #232830: white 14.81 | #C5CAD1 8.99 | #A9AEB6 6.64
+   answer chips: white 12.35 | key #C5CAD1 5.16 | picked, white 12.52; Charcoal on Orange 5.71; Orange on box 4.75; pips off 3.21; outline button edge 4.08
    ------------------------------------------------------------------------------------- */
 html[data-opt=a]{
   --page:#F5F0E8;                 /* Sand (B2c, 16 Nov): the same sheet as the reel */
@@ -414,10 +478,6 @@ html[data-opt=a]{
   --panel:rgba(255,255,255,.78); --panel-edge:rgba(255,255,255,.9); --shade:rgba(21,24,29,.16);
   --hero:var(--page); --hero-ink:#15181D; --hero-ink-2:#44464A; --hero-o:#15181D; --hero-u:#FF5A1F;
   --bar:rgba(245,240,232,.86); --bar-edge:rgba(21,24,29,.08);
-  /* contact card: a deeper sand desk with a white pad; Charcoal ink everywhere, orange only as pen marks and the button */
-  --cta:#EAE2D5; --cta-lamp:none; --cta-ring:rgba(21,24,29,.06); --cta-ink:#15181D; --cta-ink-2:#44464A; --cta-edge:rgba(21,24,29,.42); --cta-btn:#FF5A1F; --cta-btn-ink:#15181D;
-  --pad:#FFFFFF; --pad-ink:#15181D; --pad-ink-2:#44464A; --pad-ink-3:#5B5D61; --pad-rule:#E9E2D6; --pad-box:#85878B;
-  --pad-under:#F5F0E8; --pad-under-ring:0 0 0 1px rgba(80,60,30,.07); --pad-shadow:0 1px 2px rgba(80,60,30,.10),0 24px 44px -24px rgba(80,60,30,.45);
   --foot:transparent; --foot-ink:#44464A;
 }
 html[data-opt=a][data-theme=dark]{
@@ -429,10 +489,6 @@ html[data-opt=a][data-theme=dark]{
   --hero:#15181D; --hero-ink:#FFFFFF; --hero-ink-2:#C5CAD1; --hero-o:#FF5A1F; --hero-u:transparent;
   --ok:#1F8A5B;
   --bar:rgba(21,24,29,.92); --bar-edge:rgba(255,255,255,.08);
-  /* contact card: a Deep Slate desk under one soft lamp (a single white glow above the pad), the pad one step lighter */
-  --cta:#232830; --cta-lamp:radial-gradient(64% 86% at 74% -8%,rgba(255,255,255,.10),transparent 72%); --cta-ring:rgba(255,255,255,.06); --cta-ink:#FFFFFF; --cta-ink-2:#C5CAD1; --cta-edge:#5B6470;
-  --pad:#2E343D; --pad-ink:#FFFFFF; --pad-ink-2:#C5CAD1; --pad-ink-3:#A9AEB6; --pad-rule:rgba(255,255,255,.10); --pad-box:#8A929E;
-  --pad-under:#272C34; --pad-under-ring:0 0 0 1px rgba(255,255,255,.05); --pad-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 0 0 1px rgba(255,255,255,.05),0 26px 48px -24px rgba(0,0,0,.75);
   --foot:transparent; --foot-ink:#C5CAD1;
 }
 
@@ -457,7 +513,7 @@ html[data-opt] .panel{background:var(--panel);border-color:var(--panel-edge);box
 html[data-opt] .eng .panel{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10);box-shadow:none} /* keep the engineer glass as it is */
 html[data-opt] .msg.in{background:var(--sunk);color:var(--ink)}
 html[data-opt] tr.hit td{background:var(--hit)}
-/* footer (the contact card paints itself from --cta-* and --pad-*) */
+/* footer */
 html[data-opt] footer{background:var(--foot);color:var(--foot-ink)}
 
 /* =====================================================================================
@@ -805,43 +861,12 @@ dialog.cs::backdrop{background:rgba(21,24,29,.5);-webkit-backdrop-filter:blur(3p
 .bmenu .bmenu-x{position:absolute;top:8px;right:8px;width:32px;height:32px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;background:transparent;color:#B9BEC6}
 .bmenu .bmenu-x:hover,.bmenu .bmenu-x:focus-visible{background:rgba(255,255,255,.12);color:#fff}
 .bmenu-x svg{width:14px;height:14px}
-.cta-pick:has(.bchat)::before{transform:rotate(1deg)}   /* the chat card is tall: the sheet under it leans less */
 /* phone: the menu opens in the page flow, so it never sits on top of the hero buttons */
 @media (max-width:600px){.who{flex-wrap:wrap}.bmenu{position:relative;top:0;flex-basis:100%;width:auto;margin-top:-2px}}
 /* photo, name, bunny: one row, one height (56 px), centred on the same line */
 .who .buddy{width:50px;height:56px;margin-left:8px;align-self:center}
 .who .buddy-shadow{bottom:-4px;height:5px;background:rgba(0,0,0,.18)}
 .who .buddy img{filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))}
-/* bunny chat (contact): bunny on the left, visitor on the right, answer chips under the last question */
-.bchat{display:flex;flex-direction:column;min-height:420px}
-.chat-top{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--pad-rule)}
-.chat-av{flex:none;width:36px;height:40px;object-fit:contain;transform-origin:50% 100%}
-.chat-av.hop{animation:cs-hop .55s cubic-bezier(.3,0,.3,1)}
-.chat-top b{display:block;font-size:14.5px;line-height:1.3}
-.chat-top small{display:block;font-size:12px;color:var(--pad-ink-3)}
-.chat-reset{margin-left:auto;flex:none;white-space:nowrap;min-height:32px;padding:0 12px;border:1px solid var(--pad-rule);border-radius:999px;background:transparent;color:var(--pad-ink-2);font:600 12.5px Manrope,sans-serif;cursor:pointer}
-.chat-reset:hover{border-color:var(--pad-box)}
-.chat-log{display:flex;flex-direction:column;gap:8px;padding:16px 0 12px}
-.cm{max-width:88%;padding:10px 14px;font-size:14.5px;line-height:1.5;animation:in .3s var(--ease) both}
-.cm.b{align-self:flex-start;border-radius:4px 16px 16px 16px;background:color-mix(in srgb,var(--pad-ink) 7%,var(--pad));color:var(--pad-ink)}
-.cm.b strong{font-weight:700}
-.cm.u{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--pad-ink);color:var(--pad);font-weight:600}
-.cm.typing{display:flex;gap:4px;padding:15px 14px}
-.cm.typing i{width:6px;height:6px;border-radius:50%;background:var(--pad-ink-3);animation:dots 1s ease-in-out infinite}
-.cm.typing i:nth-child(2){animation-delay:.15s}.cm.typing i:nth-child(3){animation-delay:.3s}
-@keyframes dots{50%{transform:translateY(-3px);opacity:.5}}
-.bchat .mnote{margin-top:16px}
-@media (prefers-reduced-motion:reduce){.cm,.chat-av.hop{animation:none}}
-.opts{display:flex;flex-wrap:wrap;gap:6px}
-.opt{min-height:36px;padding:0 13px;border:1px solid var(--pad-rule);border-radius:999px;background:transparent;font:600 14px/1 Manrope,sans-serif;color:var(--pad-ink);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
-.opt:hover{border-color:var(--pad-box)}
-.opt[aria-pressed=true]{background:var(--pad-ink);border-color:var(--pad-ink);color:var(--pad)}
-.mnote{margin-top:20px;padding-top:18px;border-top:1px solid var(--pad-rule)}
-.mnote-to{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;font-weight:600;color:var(--pad-ink-3)}
-.bubble{margin:10px 0 0 auto;max-width:94%;padding:12px 15px;border-radius:18px 18px 4px 18px;background:var(--orange);color:#15181D;font-size:15px;line-height:1.5}
-.bubble .gap{display:inline-block;min-width:4.5em;border-bottom:1.5px dashed rgba(21,24,29,.5);vertical-align:-.15em;height:1em}
-.bubble b{font-weight:700}
-.bubble b.new{animation:in .35s var(--ease) both}
 /* bunny guide (scroll-driven): the visitor scrolls, the bunny walks to the part in view and says its line. He walks inside the window (it lives in .cs-body, so it scrolls with the content) and stands on
    the top edge of each part it explains, with a speech bubble. Scrolling by hand still works. */
 .cs-body{position:relative}
@@ -1240,18 +1265,30 @@ try { if (sessionStorage.getItem('splash')) { sessionStorage.removeItem('splash'
   </div>
 </div></section>
 
-<div class="wrap" id="contact"><div class="cta">
-  <div class="cta-head"><h2>Tell me what slows your day down.</h2><p>My bunny asks three quick questions and writes your first message to me. Change any word before you send it. I usually reply within a day, in Bisaya or English.</p></div>
-  <!-- bunny chat: pre-written questions and answers (no AI, nothing stored or sent). -->
-  <div class="cta-pick"><div class="pad bchat" id="bchat">
-    <div class="chat-top"><img class="chat-av" id="chatAv" src="/images/bunny-awake.webp" width="218" height="240" alt=""><div><b>Arvin's bunny</b><small>Guide · pre-written replies, not AI</small></div>
-      <button class="chat-reset" id="chatReset" type="button" hidden>Start over</button></div>
-    <div class="chat-log" id="chatLog" aria-live="polite"></div>
-    <div class="opts" id="chatOpts" role="group" aria-label="Your answer"></div>
-    <div class="mnote" id="mnote" hidden><p class="mnote-to"><span>To: Yapliong on Messenger</span><span>Your draft</span></p><p class="bubble" id="msg"></p></div>
-  </div></div>
-  <div class="cta-btns"><a class="btn btn-main" id="msgGo" href="https://m.me/61596157541965" target="_blank" rel="noopener">Message me on Messenger</a><a class="btn btn-dline" href="mailto:{{EMAIL}}?subject=I%20want%20this%20for%20my%20shop">I want this for my shop</a>
-    <p class="cta-fine" id="msgFine">Tapping the button copies your draft. Paste it in the chat.</p></div>
+<div class="wrap" id="contact"><div class="cta" id="cta">
+  <!-- a game screen: .stage holds the scene (the color split applies to it during the cut); .hud stays sharp on top (grain, typed line) -->
+  <div class="stage">
+    <div class="floorwrap" aria-hidden="true"><div class="floor"></div></div>
+    <div class="cam">
+      <div class="cta-head"><h2>Tell me what slows your day down.</h2><p>My bunny asks three quick questions and writes your first message to me. Change any word before you send it. I usually reply within a day, in Bisaya or English.</p></div>
+      <!-- bunny chat: pre-written questions and answers (no AI, nothing stored or sent). -->
+      <div class="cta-pick"><div class="boxwrap">
+        <img class="bun asleep" src="/images/bunny-avatar.webp" width="218" height="240" alt="" loading="lazy" decoding="async"><img class="bun awake" id="chatAv" src="/images/bunny-awake.webp" width="218" height="240" alt="" loading="lazy" decoding="async"><span class="zz" aria-hidden="true">z z</span>
+        <div class="box" id="bchat">
+          <div class="btop"><span class="tag">Arvin's bunny</span><small>Guide · pre-written replies, not AI</small><span class="pips" id="chatPips" role="img" aria-label="Question 1 of 3"><i class="on"></i><i></i><i></i></span></div>
+          <p class="got" id="chatGot" hidden><span></span><button class="chat-reset" id="chatReset" type="button">Start over</button></p>
+          <p class="say" id="chatSay" aria-live="polite">Kumusta! I'm Arvin's bunny. Three quick taps and I'll write your first message to him. Unsa imong negosyo? What do you run?</p>
+          <div class="ans" id="chatOpts" role="group" aria-label="Your answer"></div>
+          <div class="mnote" id="mnote" hidden><p class="mnote-to"><span>To: Yapliong on Messenger</span><span>Your draft</span></p><p class="bubble" id="msg"></p></div>
+        </div>
+      </div></div>
+      <div class="cta-btns"><a class="btn btn-main" id="msgGo" href="https://m.me/61596157541965" target="_blank" rel="noopener">Message me on Messenger</a><a class="btn btn-dline" href="mailto:{{EMAIL}}?subject=I%20want%20this%20for%20my%20shop">I want this for my shop</a>
+        <p class="cta-fine" id="msgFine">Tapping the button copies your draft. Paste it in the chat.</p></div>
+    </div>
+    <canvas class="fx" width="0" height="0" aria-hidden="true"></canvas>
+    <div class="bars" aria-hidden="true"><i></i><i></i></div>
+  </div>
+  <div class="hud" aria-hidden="true"><i class="grain"></i><p class="stamp"><span></span><span></span></p></div>
 </div></div>
 <footer><div class="wrap foot"><span class="foot-logo"><img src="/favicon.svg" alt="" width="28" height="28">yapliong</span><nav aria-label="More"><a href="{{SITE_URL}}about/">About</a><a href="{{SITE_URL}}resume/">Resume</a><a href="{{SITE_URL}}uses/">Uses</a><a href="{{SITE_URL}}contact/">Contact</a></nav>
   <p class="foot-copy">© 2026 Arvin Dy · Open for sideline projects (outside HR and payroll)</p></div></footer>
@@ -1609,15 +1646,15 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting && !run) { start('pr
   draw(); setInterval(draw, 30000);
 })();
 
-// Contact band: the bunny asks three questions, one at a time; taps build the first message. The draft bubble shows it as it
-// will arrive; the button copies it and opens my Page's chat (m.me can't prefill text reliably, so the visitor pastes).
-// Pre-written lines only: no AI, nothing stored or sent.
+// Contact card chat: the bunny asks three questions in the game box, one line at a time; taps (or keys 1-9) build the first
+// message. The draft bubble shows it as it will arrive; the button copies it and opens my Page's chat (m.me can't prefill text
+// reliably, so the visitor pastes). Pre-written lines only: no AI, nothing stored or sent. Q1 is in the page from the start.
 (() => {
   const chat = document.getElementById('bchat'), go = document.getElementById('msgGo'), fine = document.getElementById('msgFine');
-  if (!chat || !go) return;
-  const log = document.getElementById('chatLog'), opts = document.getElementById('chatOpts'), note = document.getElementById('mnote'),
-        msg = document.getElementById('msg'), reset = document.getElementById('chatReset'), av = document.getElementById('chatAv');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, fine0 = fine.textContent;
+  if (!chat || !go || !fine) return;
+  const $ = id => document.getElementById(id);
+  const say = $('chatSay'), opts = $('chatOpts'), got = $('chatGot'), pips = $('chatPips'), note = $('mnote'), msg = $('msg'), reset = $('chatReset'), av = $('chatAv');
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still'), fine0 = fine.textContent;
   const Q = [
     { k: 'biz', ask: "Kumusta! I'm Arvin's bunny. Three quick taps and I'll write your first message to him. Unsa imong negosyo? What do you run?",
       opts: [['Online shop', 'an online shop'], ['Clinic', 'a clinic'], ['Food business', 'a food business'], ['Church', 'a church ministry'], ['Something else', 'a small business']] },
@@ -1634,33 +1671,52 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting && !run) { start('pr
     totals: '<strong>Oo.</strong> A sheet that adds itself up as the numbers come in. The pageant scoring network under Work is the same idea, built for one event.',
     other:  '<strong>Basin.</strong> Tell Arvin in one message. If a workflow can\'t do it well, he\'ll say so before any work starts.',
   };
-  let pick = {}, step = 0, job = 0;
+  const LAST = 'Here\'s your message to Arvin. Tap <strong>Message me on Messenger</strong>: it copies the text, so you just paste it in the chat.';
+  let pick = {}, step = 0, job = 0, busy = false;
   const h = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const add = (cls, html) => { const p = document.createElement('p'); p.className = 'cm ' + cls; p.innerHTML = html; log.append(p); return p; };
-  const hop = () => { av.classList.remove('hop'); void av.offsetWidth; av.classList.add('hop'); };
-  async function bunny(html) {
-    const me = job;
-    if (!still) { const t = add('b typing', '<i></i><i></i><i></i>'); await wait(650); t.remove(); if (me !== job) return false; }
-    add('b', html); hop(); return true;
+  const hop = () => { if (calm()) return; av.classList.remove('hop'); void av.offsetWidth; av.classList.add('hop'); };
+  // the bunny's next line, after a short typing pause; false if Start over came first. build() lays out the next step 250 ms
+  // after the tap, hidden under the dots, while the tap still excuses any move (layout shifts within 500 ms of an input don't
+  // count toward CLS); at 650 ms only the words show, so nothing moves under the visitor's eyes.
+  const DOTS = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+  async function bunny(html, build) {
+    const me = ++job; busy = true;
+    if (!calm()) {
+      say.innerHTML = DOTS; await wait(250); if (me !== job) return false;
+      say.innerHTML = `${DOTS}<span class="next">${html}</span>`; chat.classList.add('cta-typing'); build();
+      await wait(400); if (me !== job) return false;
+    } else build();
+    chat.classList.remove('cta-typing'); say.innerHTML = html; busy = false; hop(); return true;
   }
-  async function ask() {
-    const q = Q[step]; opts.innerHTML = ''; if (!await bunny(q.ask)) return;
-    opts.innerHTML = q.opts.map(([l, v, c]) => `<button class="opt" type="button" data-v="${h(v)}"${c ? ` data-c="${c}"` : ''}>${h(l)}</button>`).join('');
-  }
-  async function finish() {
-    if (!await bunny(SAY[pick.job.c])) return;
-    if (!await bunny('Here\'s your message to Arvin. Tap <strong>Message me on Messenger</strong>: it copies the text, so you just paste it in the chat.')) return;
-    msg.textContent = text(); note.hidden = false;
-  }
+  const chips = q => { opts.classList.remove('wait');
+    opts.innerHTML = q.opts.map(([l], i) => `<button class="opt" type="button"><kbd aria-hidden="true">${i + 1}</kbd>${h(l)}</button>`).join(''); };
+  const lamp = n => { pips.querySelectorAll('i').forEach((p, i) => { p.className = i < n - 1 ? 'done' : i === n - 1 ? 'on' : ''; });
+    pips.setAttribute('aria-label', n <= Q.length ? `Question ${n} of ${Q.length}` : 'All three questions answered'); };
   const text = () => `Hi Arvin! I run ${pick.biz ? pick.biz.v : 'a small business'}. The part that eats my day is ${pick.job ? pick.job.v : 'something I\'ll explain'}`
     + (pick.time ? `, about ${pick.time.v} a day` : '') + '. Could a workflow take that off my hands?';
-  opts.addEventListener('click', e => {
-    const b = e.target.closest('.opt'); if (!b) return; const q = Q[step];
-    pick[q.k] = { v: b.dataset.v, c: b.dataset.c }; opts.innerHTML = ''; add('u', h(b.textContent)); reset.hidden = false;
-    step++; step < Q.length ? ask() : finish();
+  const back = () => { const a = document.activeElement; return !a || a === document.body || chat.contains(a); }; // focus hasn't gone elsewhere
+  function choose(i) { // answer the open question with chip i; focus follows into the next chips (or the button) if it was in the box and stayed
+    if (busy || step >= Q.length) return;
+    const q = Q[step], o = q.opts[i]; if (!o) return;
+    const focus = chat.contains(document.activeElement), [l, v, c] = o; pick[q.k] = { l, v, c };
+    opts.querySelectorAll('.opt')[i].setAttribute('aria-pressed', 'true'); opts.classList.add('wait');
+    got.firstElementChild.textContent = Q.slice(0, step + 1).map(x => pick[x.k].l).join(' · '); got.hidden = false;
+    step++; lamp(step + 1);
+    if (step < Q.length) { const n = Q[step]; bunny(n.ask, () => chips(n)).then(ok => { if (ok && focus && back()) opts.querySelector('.opt').focus(); }); }
+    else bunny(SAY[pick.job.c] + ' ' + LAST, () => { opts.innerHTML = ''; msg.textContent = text(); note.hidden = false; }).then(ok => { if (ok && focus && back()) go.focus(); });
+  }
+  opts.addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) choose([...opts.children].indexOf(b)); });
+  // keys 1-9 answer only while focus is in the box (a chip or Start over): a digit typed anywhere else does nothing (WCAG 2.1.4)
+  chat.addEventListener('keydown', e => {
+    if (!/^[1-9]$/.test(e.key) || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (opts.children[e.key - 1]) { e.preventDefault(); choose(e.key - 1); }
   });
-  reset.addEventListener('click', () => { job++; pick = {}; step = 0; log.innerHTML = ''; note.hidden = true; reset.hidden = true; fine.textContent = fine0; ask(); });
+  reset.addEventListener('click', () => {
+    const focus = chat.contains(document.activeElement); job++; busy = false;
+    pick = {}; step = 0; got.hidden = true; note.hidden = true; msg.textContent = ''; fine.textContent = fine0; opts.innerHTML = ''; lamp(1);
+    bunny(Q[0].ask, () => chips(Q[0])).then(ok => { if (ok && focus && back()) opts.querySelector('.opt').focus(); });
+  });
   // copy inside the same tap, before the new tab takes focus; old browsers fall back to a hidden textarea
   go.addEventListener('click', () => {
     if (!Object.keys(pick).length) return; const t = text();
@@ -1668,9 +1724,198 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting && !run) { start('pr
     try { navigator.clipboard.writeText(t).catch(old); } catch (err) { old(); }
     fine.textContent = 'Copied. Paste it in the chat that just opened.';
   });
-  // the bunny starts talking when the card comes into view, so the visitor sees him type
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); ask(); } }, { threshold: .4 }).observe(chat);
-  else ask();
+  chips(Q[0]);
+})();
+
+// Contact card cut (Arvin's pick, 19 Nov 2026: the board's game cut with Lock-on lines and the strong color split). Once per visit,
+// when the card is well in view: the camera creeps toward the game box, slams in and shakes once; the colors split at the edges, a
+// Lock-on box hunts for the napping bunny and snaps onto him at the hit, and he wakes up and jumps. 1.8 s on one clock: Web
+// Animations move the layers, and each frame the script sets the split, types the bottom line and draws the Lock-on lines. The
+// page's CSS is the settled last frame, so nothing jumps when the animations end. Reduced motion or the pause button: no cut.
+// A slow screen (3 frames in a row over 50 ms) drops the split. Without scripting the card is simply the settled frame.
+(() => {
+  const card = document.getElementById('cta');
+  if (!card || !card.animate || !('IntersectionObserver' in window)) return;
+  const stage = card.querySelector('.stage'), cam = card.querySelector('.cam'), box = card.querySelector('.box'), asleep = card.querySelector('.bun.asleep'),
+        cv = card.querySelector('.fx'), [s1, s2] = card.querySelectorAll('.stamp span'), rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const calm = () => rm.matches || document.documentElement.classList.contains('still');
+  const D = 1800, EOUT = 'cubic-bezier(.2,.65,.3,1)', BARS = 'cubic-bezier(.6,0,.4,1)';
+  // [what, CSS property, [[time ms, value, easing to the next point], ...]]; before the first point and after the last, the value holds
+  const TL = [
+    ['.cam', 'transform', [[0, 'translateY(6cqw) scale(.58) rotateX(18deg)', 'cubic-bezier(.3,0,.7,.85)'], // creep
+      [1000, 'translateY(5.1cqw) scale(.64) rotateX(15deg)', 'cubic-bezier(.55,0,.9,.35)'],                // slam: speeds up into the hit
+      [1280, 'translateY(-.5cqw) scale(1.04) rotateX(-1.5deg)', EOUT],                                      // hit: a little past the mark
+      [1440, 'translateY(.2cqw) scale(.985) rotateX(.5deg)', 'cubic-bezier(.45,0,.55,1)'],
+      [1750, 'translateY(0cqw) scale(1) rotateX(0deg)']]],
+    ['.cam', 'translate', [[0, '0cqw 0cqw', 'ease-in-out'], [500, '.15cqw -.1cqw', 'ease-in-out'], [1000, '-.1cqw .06cqw', 'ease-in-out'], [1280, '0cqw 0cqw'], // handheld drift,
+      [1310, '.8cqw -.55cqw'], [1350, '-.65cqw .45cqw'], [1395, '.45cqw .3cqw'], [1445, '-.28cqw -.18cqw'], [1505, '.12cqw .08cqw'], [1580, '0cqw 0cqw']]],   // then one shake
+    ['.cam', 'rotate', [[1280, '0deg'], [1310, '-.35deg'], [1350, '.3deg'], [1395, '-.2deg'], [1445, '.12deg'], [1505, '-.05deg'], [1580, '0deg']]],
+    ['.floor', 'opacity', [[1000, 1], [1280, .55], [1750, .3]]],
+    ['.bars i:first-child', 'transform', [[1000, 'translateY(0%) scaleY(1)', 'ease-in'], [1280, 'translateY(0%) scaleY(1.12)', BARS], [1600, 'translateY(-100%) scaleY(1)']]], // grow a little, then snap away
+    ['.bars i:last-child', 'transform', [[1000, 'translateY(0%) scaleY(1)', 'ease-in'], [1280, 'translateY(0%) scaleY(1.12)', BARS], [1600, 'translateY(100%) scaleY(1)']]],
+    ['.stamp', 'transform', [[1000, 'translateY(0%)', 'ease-in'], [1280, 'translateY(-6%)', BARS], [1600, 'translateY(100%)']]], // stays centred in the bottom bar
+    ['.zz', 'opacity', [[1280, 1], [1340, 0]]],
+    ['.bun.asleep', 'opacity', [[1290, 1], [1300, 0]]],
+    ['.bun.awake', 'opacity', [[1290, 0], [1300, 1]]],
+    ['.bun', 'transform', [[1290, 'translateY(34%) rotate(0deg)', 'cubic-bezier(.2,.7,.4,1)'], [1460, 'translateY(-66%) rotate(-6deg)', 'cubic-bezier(.55,0,.8,.3)'], // jolts awake, jumps,
+      [1680, 'translateY(0%) rotate(0deg)', 'ease-out'], [1740, 'translateY(-5%) rotate(1deg)', 'ease-in'], [1800, 'translateY(0%) rotate(0deg)']]],             // lands, one small bounce
+    ['.cta-head, .cta-btns', 'opacity', [[1280, 0, EOUT], [1700, 1]]],
+    ['.cta-head, .cta-btns', 'transform', [[1280, 'translateX(-4cqw)', EOUT], [1700, 'translateX(0cqw)']]],
+    ['.cta-head, .cta-btns', 'filter', [[1280, 'blur(.4cqw)', EOUT], [1700, 'blur(0cqw)']]],
+    ['.grain', 'opacity', [[0, .45], [1500, .45], [1800, 0]]],
+  ];
+  const LT = t => t < 0 || t >= D ? 0 : t < 1000 ? .12 * Math.min(1, t / 250) // the split, 0..1 of full strength: a hint while it creeps,
+    : t < 1280 ? .12 + .58 * ((t - 1000) / 280) ** 2                            // growing with the slam,
+    : t < 1310 ? .7 + .3 * (t - 1280) / 30                                      // full at the hit,
+    : Math.exp(-(t - 1310) / 170) * Math.min(1, (D - t) / 250);                 // gone by 1.8 s
+  const SPLIT = .05; // Arvin's "strong": at full strength, red and blue sit 5% of the card's long side apart in the corners
+  const HM = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const L2 = "Arvin's bunny · napping"; // PLACEHOLDER words: Arvin writes the bottom line before any push
+  const clamp = v => Math.min(1, Math.max(0, v)), ease = p => p * p * (3 - 2 * p);
+  let anims = [], token = 0, off = false, ready = false, g, fe, dr, db, ratio = '', W = 0, H = 0, u = 1, cur = -1, l1 = '',
+      armed = false, played = false, playing = false, frames = null, raf = 0;
+
+  function setup() { // once, on first use: the grain tile, the split filter, the canvas
+    if (ready) return; ready = true;
+    const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), im = x.createImageData(128, 128);
+    for (let i = 0; i < im.data.length; i += 4) { im.data[i] = im.data[i + 1] = im.data[i + 2] = 128 + (Math.random() + Math.random() - 1) * 90; im.data[i + 3] = 255; }
+    x.putImageData(im, 0, 0); card.style.setProperty('--grain', `url("${c.toDataURL()}")`);
+    // the split: red and blue are each moved by the map (outward and inward), green stays; b2 over b fills the edge where blue reads from outside
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('aria-hidden', 'true'); svg.style.cssText = 'position:absolute;width:0;height:0';
+    svg.innerHTML = `<filter id="cta-ca" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feImage preserveAspectRatio="none" result="map"/>
+      <feColorMatrix in="SourceGraphic" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
+      <feDisplacementMap in="r" in2="map" xChannelSelector="R" yChannelSelector="G" scale="0" result="r2"/>
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/>
+      <feDisplacementMap in="b" in2="map" xChannelSelector="R" yChannelSelector="G" scale="0" result="b2"/>
+      <feComposite in="b2" in2="b" operator="over" result="b3"/>
+      <feComposite in="r2" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
+      <feComposite in="rg" in2="b3" operator="arithmetic" k2="1" k3="1"/></filter>`;
+    document.body.append(svg); fe = svg.querySelector('feImage'); [dr, db] = svg.querySelectorAll('feDisplacementMap');
+    g = cv.getContext('2d');
+    // a resize while the cut waits on a frame (frame 0, near view) measures again at that frame; while it plays, only the canvas and the split follow
+    new ResizeObserver(() => { if (playing) fit(); else if (anims.length) seek(cur); }).observe(stage);
+  }
+  function lensMap(w, h) { // per spot, which way and how far the split goes: almost none in the middle, strongest in the corners
+    const L = Math.max(w, h), mw = Math.max(16, Math.round(256 * w / L)), mh = Math.max(16, Math.round(256 * h / L)), cu = w / L, cl = h / L, K = cu * cu + cl * cl;
+    const c = document.createElement('canvas'); c.width = mw; c.height = mh; const x = c.getContext('2d'), im = x.createImageData(mw, mh);
+    for (let y = 0; y < mh; y++) for (let i = 0; i < mw; i++) {
+      const uu = ((i + .5) / mw * 2 - 1) * cu, vv = ((y + .5) / mh * 2 - 1) * cl, k = (uu * uu + vv * vv) / K, p = (y * mw + i) * 4;
+      im.data[p] = Math.round(127.5 + 127.5 * uu * k * k); im.data[p + 1] = Math.round(127.5 + 127.5 * vv * k * k); im.data[p + 3] = 255;
+    }
+    x.putImageData(im, 0, 0); return c.toDataURL();
+  }
+  function lens(v) { // the split at v (0..SPLIT); 0 = off
+    if (!v) { if (stage.style.filter) stage.style.filter = ''; return; }
+    const L = Math.max(W, H); dr.setAttribute('scale', -v * L); db.setAttribute('scale', v * L);
+    if (!stage.style.filter) stage.style.filter = 'url(#cta-ca)';
+  }
+  function fit() { // canvas and split sized to the card now (a phone can rotate mid-cut)
+    W = stage.offsetWidth; H = stage.offsetHeight; const r = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(W * r); cv.height = Math.round(H * r); u = asleep.offsetWidth / 9 * r;
+    const q = (W / H).toFixed(2); if (W && H && q !== ratio) { ratio = q; fe.setAttribute('href', lensMap(W, H)); }
+    if (anims.length) paint(cur);
+  }
+  function type(t) { // the bottom-bar line types itself, one letter every 22 ms from 0.1 s; the orange cursor blinks once it is done
+    const n = t < 0 ? 0 : Math.max(0, Math.floor((t - 100) / 22)), on = t >= 0 && (n < l1.length + L2.length || Math.floor(t / 260) % 2 === 0);
+    s1.textContent = l1.slice(0, n); s2.textContent = L2.slice(0, Math.max(0, n - l1.length));
+    s1.classList.toggle('cur', on && n <= l1.length); s2.classList.toggle('cur', on && n > l1.length);
+  }
+  function target() { // the napping bunny's head above the box, measured at this moment, in canvas px
+    const S = stage.getBoundingClientRect(), k = cv.width / S.width, b = asleep.getBoundingClientRect(),
+      bot = Math.max(b.top + b.height * .3, Math.min(b.bottom, box.getBoundingClientRect().top));
+    return { x: (b.left + b.width / 2 - S.left) * k, y: ((b.top + bot) / 2 - S.top) * k, w: b.width * k, h: (bot - b.top) * k };
+  }
+  function lock(t) { // Lock-on: a scan line sweeps down; a box with corner marks hunts for the bunny, snaps on at the hit, turns orange
+    const c = g, CW = cv.width, CH = cv.height; c.clearRect(0, 0, CW, CH);
+    if (t < 0 || t >= D) return;
+    if (t >= 120 && t < 760) {
+      const y = ease(clamp((t - 120) / 600)) * (CH + 7 * u), a = Math.min(1, (760 - t) / 120), gr = c.createLinearGradient(0, y - 7 * u, 0, y);
+      gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, `rgba(255,255,255,${.08 * a})`);
+      c.fillStyle = gr; c.fillRect(0, y - 7 * u, CW, 7 * u); c.fillStyle = `rgba(255,255,255,${.6 * a})`; c.fillRect(0, y - .1 * u, CW, .1 * u);
+    }
+    if (t < 450 || t >= 1750) return;
+    const T = target(), fade = clamp((t - 450) / 150) * (1 - ease(clamp((t - 1500) / 250)));
+    const s = t < 1000 ? 0 : ease(clamp((t - 1000) / 280)), wob = 1 - s;
+    const cx = T.x + wob * (Math.sin(t / 170) * 5 + Math.sin(t / 61) * 1.2) * u, cy = T.y + wob * (Math.cos(t / 230) * 2.6 + Math.sin(t / 83) * .8) * u;
+    const snap = t < 1280 ? 1 : 1 - .14 * Math.sin(Math.PI * clamp((t - 1280) / 110));
+    const hw = (T.w * .5 + .9 * u) * (1 + 1.6 * wob) * snap, hh = (T.h * .5 + .9 * u) * (1 + 1.6 * wob) * snap;
+    const hot = t >= 1280 && !(t >= 1340 && t < 1390), col = hot ? '255,90,31' : '255,255,255', gap = .8 * u;
+    c.lineCap = 'butt'; c.strokeStyle = `rgba(${col},${.34 * fade})`; c.lineWidth = Math.max(1, .07 * u); c.beginPath();
+    c.moveTo(0, cy); c.lineTo(cx - hw - gap, cy); c.moveTo(cx + hw + gap, cy); c.lineTo(CW, cy); c.moveTo(cx, 0); c.lineTo(cx, cy - hh - gap); c.stroke();
+    const len = Math.min(hw, hh) * .45 + .4 * u;
+    c.lineCap = 'square'; c.strokeStyle = `rgba(${col},${.95 * fade})`; c.lineWidth = .18 * u; c.beginPath();
+    for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const x = cx + sx * hw, y = cy + sy * hh; c.moveTo(x - sx * len, y); c.lineTo(x, y); c.lineTo(x, y - sy * len); }
+    c.stroke();
+    if (t >= 1280 && t < 1560) {
+      const q = (t - 1280) / 280; c.strokeStyle = `rgba(255,90,31,${.8 * (1 - q) * fade})`; c.lineWidth = .14 * u;
+      c.beginPath(); c.arc(cx, cy, Math.max(hw, hh) + q * 9 * u, 0, 2 * Math.PI); c.stroke();
+    }
+  }
+  const paint = t => { cur = t; lens(off ? 0 : SPLIT * LT(t)); type(t); lock(t); }; // what the animations can't do: split, typing, lines
+  function origin() { // the camera flies to the game box: its centre, measured with the card at rest
+    const c = cam.getBoundingClientRect(), b = box.getBoundingClientRect();
+    cam.style.transformOrigin = `${b.left + b.width / 2 - c.left}px ${b.top + b.height / 2 - c.top}px`;
+  }
+  function start() { // fresh animations for the cut, all on one clock; the first one is the camera
+    anims.forEach(a => a.cancel());
+    anims = [...TL.flatMap(([q, p, pts]) => [...card.querySelectorAll(q)].map(el => {
+      const kf = pts.map(([t, v, e]) => ({ offset: t / D, [p]: v, easing: e || 'linear' })), end = pts[pts.length - 1];
+      if (pts[0][0] > 0) kf.unshift({ offset: 0, [p]: pts[0][1] });
+      if (end[0] < D) kf.push({ offset: 1, [p]: end[1] });
+      return el.animate(kf, { duration: D, fill: 'both' }); })),
+      card.querySelector('.grain').animate([{ backgroundPosition: '0 0' }, { backgroundPosition: '-704px -384px' }], { duration: 300, iterations: 6, easing: 'steps(6)', fill: 'both' })];
+    const t0 = document.timeline.currentTime; anims.forEach(a => { a.startTime = t0; });
+    return anims;
+  }
+  function stop() { // back to the page's CSS: the settled frame
+    token++; playing = false; anims.forEach(a => a.cancel()); anims = []; lens(0); type(-1);
+    if (g) g.clearRect(0, 0, cv.width, cv.height); cv.width = cv.height = 0;
+  }
+  function seek(t) { // a still: the cut paused at t (frame 0 waits here while the card comes into view)
+    setup(); stop(); origin(); fit(); l1 = `Cebu, PH · ${HM.format(new Date())}`;
+    start().forEach(a => { a.pause(); a.currentTime = t; }); paint(t);
+  }
+  function play() { // the cut, once; frames = how smoothly this screen drew it (cut.frames in the console)
+    setup(); stop(); if (calm()) return;
+    const me = token; played = playing = true; removeEventListener('scroll', onScroll);
+    origin(); fit(); l1 = `Cebu, PH · ${HM.format(new Date())}`;
+    const [c0] = start();
+    let n = 0, first = 0, last = 0, worst = 0, slow = 0;
+    const tick = now => {
+      if (me !== token) return;
+      if (n) { const d = now - last; worst = Math.max(worst, d); slow = d > 50 ? slow + 1 : 0; if (slow >= 3) off = true; } else first = now;
+      n++; last = now;
+      const t = c0.currentTime;
+      if (t >= D) { frames = { n, fps: n > 1 ? Math.round((n - 1) * 1000 / (last - first)) : 0, worst: Math.round(worst), lensOff: off }; stop(); return; }
+      paint(t); requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  function inView() { // half the card on screen (most of the screen, on phones) and the game box up in the lower part of it
+    const r = card.getBoundingClientRect(), vh = innerHeight, vis = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    return (vis >= .5 * r.height || vis >= .6 * vh) && box.getBoundingClientRect().top <= .7 * vh;
+  }
+  function check() { raf = 0; if (armed && !played && !document.hidden && !calm() && inView()) play(); }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(check); }
+  function arm() { // frame 0, set while the card is still below the screen, so the cut starts from it with no jump
+    if (armed || played || calm()) return;
+    seek(0); armed = true; addEventListener('scroll', onScroll, { passive: true });
+  }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { arm(); check(); } }, { rootMargin: '0px 0px 25% 0px' }).observe(card);
+  // focus coming into the card before the cut plays (Tab, a tap on a chip): skip the cut, so nothing moves under the visitor
+  card.addEventListener('focusin', () => { if (!played) { played = true; removeEventListener('scroll', onScroll); stop(); } });
+  function onMotion() { // reduced motion or the pause button: stop the cut and show the settled frame; once seen or skipped, it's done
+    if (calm()) { if (anims.length) { if (playing) played = true; stop(); } armed = false; removeEventListener('scroll', onScroll); return; }
+    if (played) return;
+    const r = card.getBoundingClientRect(), vh = innerHeight;
+    if (r.top < vh && r.bottom > 0) played = true; // on screen already: no cut now (it would jump in under the reader)
+    else if (r.top < 1.25 * vh) arm();
+  }
+  addEventListener('motionchange', onMotion); rm.addEventListener('change', onMotion);
+  document.addEventListener('visibilitychange', check);
+  addEventListener('resize', onScroll); // a phone turned or a window resized can bring the card into view without a scroll
+  card.cut = { seek, play, stop, get lensOff() { return off; }, get frames() { return frames; } }; // for tests and the fps check
 })();
 
 // How I work console: the log lines come in once, when the pane scrolls into view. The text is in the page from the
