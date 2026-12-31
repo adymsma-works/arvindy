@@ -50,6 +50,12 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
 
+      # The game at /bunganga-ni-mama/: a standalone app, unpacked next to the built site.
+      - name: Add Bunganga ni Mama
+        run: |
+          for z in bunganga-ni-mama*.zip; do unzip -qo "$z" -d dist/bunganga-ni-mama; done
+          test -f dist/bunganga-ni-mama/index.html
+
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
